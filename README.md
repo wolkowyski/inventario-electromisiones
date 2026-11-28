@@ -7,6 +7,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Output](https://img.shields.io/badge/Export-PDF%20%7C%20CSV-green)](#-archivos-de-salida)
 
+**[⬇ Descargar para Windows](https://github.com/wolkowyski/inventario-electromisiones/releases/latest)**: un único `.exe`, sin instalar Python.
+
+![Interfaz en tema oscuro](docs/captura-oscuro.png)
+
 ---
 
 ## 📌 Descripción
@@ -34,6 +38,10 @@ Cuenta con un motor de scraping multihilo optimizado, un dashboard de monitoreo 
 - **Buscador instantáneo** integrado en la vista previa para consultar referencias y nombres sin necesidad de abrir visores externos.
 - Escala gráfica adaptativa (*DPI Aware*) para monitores Full HD y 4K.
 
+| Tema oscuro | Tema claro |
+|---|---|
+| ![Tema oscuro](docs/captura-oscuro.png) | ![Tema claro](docs/captura-claro.png) |
+
 ### 📊 Auditoría y comparativa de cambios
 
 - Compara automáticamente el inventario actual con la ejecución previa mediante `inventario_anterior.json`.
@@ -54,6 +62,7 @@ inventario-electromisiones/
 ├── inventario_electromisiones.py # Motor de red, parser PrestaShop, lógica de scraping y exportación
 ├── requirements.txt              # Dependencias (incluye PyInstaller para generar el .exe)
 ├── .gitignore                    # Reglas de exclusión de binarios, caché y datos locales
+├── docs/                         # Capturas de la interfaz
 ├── LICENSE                       # Licencia MIT
 └── README.md                     # Documentación del proyecto
 ```
@@ -103,7 +112,7 @@ python inventario_electromisiones.py --reiniciar
 
 ## 📦 Compilación a ejecutable (.exe)
 
-Para distribuir la aplicación a usuarios que no dispongan de Python instalado, se puede empaquetar en un único ejecutable utilizando PyInstaller.
+El ejecutable listo está en [Releases](https://github.com/wolkowyski/inventario-electromisiones/releases/latest), con su suma SHA-256. Para generarlo vos mismo con PyInstaller:
 
 ```powershell
 python -m pip install pyinstaller
