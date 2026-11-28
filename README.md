@@ -116,10 +116,10 @@ El ejecutable listo está en [Releases](https://github.com/wolkowyski/inventario
 
 ```powershell
 python -m pip install pyinstaller
-python -m PyInstaller --noconsole --onefile --name "InventarioElectroMisiones" --hidden-import inventario_electromisiones inventario_gui.py
+python -m PyInstaller --noconsole --onefile --name "InventarioElectroMisiones" inventario_gui.py
 ```
 
-El ejecutable resultante quedará en la carpeta `dist/` con el nombre `InventarioElectroMisiones.exe`. El `--hidden-import` hace falta porque la interfaz carga el motor en segundo plano, mientras muestra la pantalla de inicio.
+El ejecutable resultante quedará en la carpeta `dist/` con el nombre `InventarioElectroMisiones.exe`.
 
 ## 📄 Licencia
 
