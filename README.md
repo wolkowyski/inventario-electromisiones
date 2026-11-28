@@ -52,6 +52,7 @@ Cuenta con un motor de scraping multihilo optimizado, un dashboard de monitoreo 
 inventario-electromisiones/
 ├── inventario_gui.py             # Interfaz visual, renderizado, animaciones y buscador
 ├── inventario_electromisiones.py # Motor de red, parser PrestaShop, lógica de scraping y exportación
+├── requirements.txt              # Dependencias (incluye PyInstaller para generar el .exe)
 ├── .gitignore                    # Reglas de exclusión de binarios, caché y datos locales
 ├── LICENSE                       # Licencia MIT
 └── README.md                     # Documentación del proyecto
@@ -73,7 +74,7 @@ cd inventario-electromisiones
 ### 2. Instalar dependencias
 
 ```bash
-python -m pip install requests beautifulsoup4 lxml fpdf2
+python -m pip install -r requirements.txt
 ```
 
 ### 3. Ejecutar la aplicación
@@ -114,3 +115,7 @@ El ejecutable resultante quedará en la carpeta `dist/` con el nombre `Inventari
 ## 📄 Licencia
 
 Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+
+---
+
+Parte del portafolio de [Braian Wolkowyski](https://github.com/wolkowyski).
