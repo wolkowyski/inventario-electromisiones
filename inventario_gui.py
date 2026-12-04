@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Interfaz gráfica Tkinter para Inventario Electro Misiones.
 Incluye buscador en vivo en la vista previa y comparador de diferencias.
 """
+
 import ctypes
 import json
 import math
@@ -14,7 +14,6 @@ import time
 import tkinter as tk
 import tkinter.font as tkfont
 from collections import deque
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from tkinter import filedialog, messagebox, ttk
 from urllib.parse import urlparse
 
@@ -24,15 +23,36 @@ core = None
 def _importar_core():
     global core
     import inventario_electromisiones as _c
+
     core = _c
 
 
 ACCENT = "#F97316"
 CLAVES = ("BG", "PANEL", "PANEL2", "BORDER", "TEXT", "MUTED", "OK", "WARN", "ERR")
-OSCURO = dict(BG="#0E1014", PANEL="#161A21", PANEL2="#1E232C", BORDER="#2B313D", TEXT="#E9ECF2",
-              MUTED="#8A93A6", OK="#34D399", WARN="#FBBF24", ERR="#F87171", ACC_TXT="#F97316")
-CLARO = dict(BG="#F2F3F7", PANEL="#FFFFFF", PANEL2="#EDEFF4", BORDER="#D3D8E2", TEXT="#171A21",
-             MUTED="#667085", OK="#059669", WARN="#B45309", ERR="#DC2626", ACC_TXT="#C2410C")
+OSCURO = dict(
+    BG="#0E1014",
+    PANEL="#161A21",
+    PANEL2="#1E232C",
+    BORDER="#2B313D",
+    TEXT="#E9ECF2",
+    MUTED="#8A93A6",
+    OK="#34D399",
+    WARN="#FBBF24",
+    ERR="#F87171",
+    ACC_TXT="#F97316",
+)
+CLARO = dict(
+    BG="#F2F3F7",
+    PANEL="#FFFFFF",
+    PANEL2="#EDEFF4",
+    BORDER="#D3D8E2",
+    TEXT="#171A21",
+    MUTED="#667085",
+    OK="#059669",
+    WARN="#B45309",
+    ERR="#DC2626",
+    ACC_TXT="#C2410C",
+)
 TEMA = "oscuro"
 BG = PANEL = PANEL2 = BORDER = TEXT = MUTED = OK = WARN = ERR = ACC_TXT = ""
 PAPEL, PAPEL_TXT, PAPEL_LINEA, PAPEL_HEAD = "#FFFFFF", "#1C1C20", "#C9C9CF", "#E4E4E8"
@@ -68,7 +88,7 @@ PESOS = [(0.00, 0.03), (0.03, 0.78), (0.78, 0.92), (0.92, 1.00)]
 FILAS_PAGINA = 52
 DEFAULT_URL = "https://www.electromisiones.com.ar"
 CONFIG = os.path.join(os.path.expanduser("~"), ".inventario_electromisiones.json")
-BOLT = [(.57, .12), (.27, .56), (.47, .56), (.40, .89), (.73, .42), (.53, .42)]
+BOLT = [(0.57, 0.12), (0.27, 0.56), (0.47, 0.56), (0.40, 0.89), (0.73, 0.42), (0.53, 0.42)]
 K = 1.0
 
 
@@ -78,12 +98,13 @@ def P(n):
 
 def hex_rgb(h):
     h = h.lstrip("#")
-    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return tuple(int(h[i : i + 2], 16) for i in (0, 2, 4))
 
 
 def mix(a, b, t):
     ra, rb = hex_rgb(a), hex_rgb(b)
-    return "#%02x%02x%02x" % tuple(int(x + (y - x) * t) for x, y in zip(ra, rb))
+    r, g, b_ = (int(x + (y - x) * t) for x, y in zip(ra, rb, strict=True))
+    return f"#{r:02x}{g:02x}{b_:02x}"
 
 
 def on_color(h):
@@ -92,8 +113,32 @@ def on_color(h):
 
 
 def rrect(c, x1, y1, x2, y2, r, **kw):
-    pts = [x1 + r, y1, x2 - r, y1, x2, y1, x2, y1 + r, x2, y2 - r, x2, y2,
-           x2 - r, y2, x1 + r, y2, x1, y2, x1, y2 - r, x1, y1 + r, x1, y1]
+    pts = [
+        x1 + r,
+        y1,
+        x2 - r,
+        y1,
+        x2,
+        y1,
+        x2,
+        y1 + r,
+        x2,
+        y2 - r,
+        x2,
+        y2,
+        x2 - r,
+        y2,
+        x1 + r,
+        y2,
+        x1,
+        y2,
+        x1,
+        y2 - r,
+        x1,
+        y1 + r,
+        x1,
+        y1,
+    ]
     return c.create_polygon(pts, smooth=True, **kw)
 
 
@@ -152,11 +197,11 @@ def hacer_icono(n=64):
     for y in range(n):
         fila, x0 = [], None
         for x in range(n):
-            cx, cy = min(max(x + .5, r), n - r), min(max(y + .5, r), n - r)
-            if (x + .5 - cx) ** 2 + (y + .5 - cy) ** 2 <= r * r:
+            cx, cy = min(max(x + 0.5, r), n - r), min(max(y + 0.5, r), n - r)
+            if (x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r:
                 if x0 is None:
                     x0 = x
-                fila.append("#ffffff" if en_poligono(x + .5, y + .5) else ACCENT)
+                fila.append("#ffffff" if en_poligono(x + 0.5, y + 0.5) else ACCENT)
         if fila:
             img.put("{" + " ".join(fila) + "}", to=(x0, y))
     return img
@@ -174,7 +219,7 @@ class Logo(tk.Canvas):
     def draw(self):
         self.delete("all")
         s = self.s
-        rrect(self, 1, 1, s - 1, s - 1, int(s * .28), fill=ACCENT, outline="")
+        rrect(self, 1, 1, s - 1, s - 1, int(s * 0.28), fill=ACCENT, outline="")
         self.create_polygon([v * s for p in BOLT for v in p], fill=on_color(ACCENT), outline="")
 
 
@@ -199,14 +244,14 @@ class IconBtn(tk.Canvas):
         self.delete("all")
         s = self.s
         c = s / 2
-        fill = mix(PANEL2, TEXT, .08) if self.hover else PANEL2
+        fill = mix(PANEL2, TEXT, 0.08) if self.hover else PANEL2
         self.create_oval(1, 1, s - 1, s - 1, fill=fill, outline=ACCENT if self.hover else BORDER)
         col = ACC_TXT if self.hover else TEXT
         if self.kind == "gear":
             pts = []
             for i in range(8):
                 a0 = i * math.pi / 4
-                for rad, da in ((P(6.6), -.40), (P(9.2), -.22), (P(9.2), .22), (P(6.6), .40)):
+                for rad, da in ((P(6.6), -0.40), (P(9.2), -0.22), (P(9.2), 0.22), (P(6.6), 0.40)):
                     pts += [c + rad * math.cos(a0 + da), c + rad * math.sin(a0 + da)]
             self.create_polygon(pts, fill=col, outline=col)
             self.create_oval(c - P(3.2), c - P(3.2), c + P(3.2), c + P(3.2), fill=fill, outline=fill)
@@ -215,9 +260,15 @@ class IconBtn(tk.Canvas):
             self.create_oval(c - r, c - r, c + r, c + r, fill=col, outline=col)
             for i in range(8):
                 a = i * math.pi / 4
-                self.create_line(c + P(7) * math.cos(a), c + P(7) * math.sin(a),
-                                 c + P(9.4) * math.cos(a), c + P(9.4) * math.sin(a),
-                                 fill=col, width=P(2), capstyle="round")
+                self.create_line(
+                    c + P(7) * math.cos(a),
+                    c + P(7) * math.sin(a),
+                    c + P(9.4) * math.cos(a),
+                    c + P(9.4) * math.sin(a),
+                    fill=col,
+                    width=P(2),
+                    capstyle="round",
+                )
         else:
             r = P(7.5)
             self.create_oval(c - r, c - r, c + r, c + r, fill=col, outline=col)
@@ -258,13 +309,14 @@ class Btn(tk.Canvas):
     def draw(self):
         self.delete("all")
         if not self.enabled:
-            fill, line, fg = PANEL, BORDER, mix(MUTED, BG, .4)
+            fill, line, fg = PANEL, BORDER, mix(MUTED, BG, 0.4)
         elif self.primary:
-            fill = mix(ACCENT, "#000000", .18) if self.down else (
-                mix(ACCENT, "#FFFFFF", .14) if self.hover else ACCENT)
+            fill = (
+                mix(ACCENT, "#000000", 0.18) if self.down else (mix(ACCENT, "#FFFFFF", 0.14) if self.hover else ACCENT)
+            )
             line, fg = fill, on_color(ACCENT)
         else:
-            fill = mix(PANEL2, TEXT, .14) if self.down else (mix(PANEL2, TEXT, .07) if self.hover else PANEL2)
+            fill = mix(PANEL2, TEXT, 0.14) if self.down else (mix(PANEL2, TEXT, 0.07) if self.hover else PANEL2)
             line, fg = (ACCENT if self.hover else BORDER), TEXT
         rrect(self, 1, 1, self.w - 1, self.h - 1, P(11), fill=fill, outline=line)
         self.create_text(self.w / 2, self.h / 2, text=self.text, fill=fg, font=FONT_B)
@@ -331,8 +383,9 @@ class Seg(tk.Canvas):
             x = P(3) + i * self.sw
             if i == self.sel:
                 rrect(self, x, P(3), x + self.sw, self.h - P(3), P(8), fill=ACCENT, outline="")
-            self.create_text(x + self.sw / 2, self.h / 2, text=t, font=FONT_B,
-                             fill=on_color(ACCENT) if i == self.sel else MUTED)
+            self.create_text(
+                x + self.sw / 2, self.h / 2, text=t, font=FONT_B, fill=on_color(ACCENT) if i == self.sel else MUTED
+            )
 
 
 class Card(tk.Canvas):
@@ -407,11 +460,33 @@ class PathBox(tk.Canvas):
         w, h = self.winfo_width(), self.winfo_height()
         if w < 10:
             return
-        rrect(self, 1, 1, w - 1, h - 1, P(11), fill=mix(PANEL2, TEXT, .06) if self.hover else PANEL2,
-              outline=ACCENT if self.hover else BORDER)
+        rrect(
+            self,
+            1,
+            1,
+            w - 1,
+            h - 1,
+            P(11),
+            fill=mix(PANEL2, TEXT, 0.06) if self.hover else PANEL2,
+            outline=ACCENT if self.hover else BORDER,
+        )
         x, y = P(14), h / 2
-        self.create_polygon(x, y - P(6), x + P(7), y - P(6), x + P(9), y - P(3), x + P(17), y - P(3),
-                            x + P(17), y + P(7), x, y + P(7), fill=ACCENT, outline="")
+        self.create_polygon(
+            x,
+            y - P(6),
+            x + P(7),
+            y - P(6),
+            x + P(9),
+            y - P(3),
+            x + P(17),
+            y - P(3),
+            x + P(17),
+            y + P(7),
+            x,
+            y + P(7),
+            fill=ACCENT,
+            outline="",
+        )
         t, maxw = self.path, w - P(60)
         if self.font.measure(t) > maxw:
             while len(t) > 4 and self.font.measure("…" + t) > maxw:
@@ -459,32 +534,37 @@ class Dash(tk.Canvas):
         y, r = P(36), P(12)
         for i in range(n - 1):
             lit = self.finished or i in self.done
-            self.create_line(xs[i] + r + P(8), y, xs[i + 1] - r - P(8), y,
-                             fill=ACCENT if lit else BORDER, width=P(2))
+            self.create_line(xs[i] + r + P(8), y, xs[i + 1] - r - P(8), y, fill=ACCENT if lit else BORDER, width=P(2))
         for i, x in enumerate(xs):
             done = self.finished or i in self.done
             active = i == self.current and not self.finished
             if done:
                 self.create_oval(x - r, y - r, x + r, y + r, fill=ACCENT, outline="")
-                self.create_line(x - P(5), y, x - P(1), y + P(4), x + P(6), y - P(5),
-                                 fill=on_color(ACCENT), width=P(2))
+                self.create_line(x - P(5), y, x - P(1), y + P(4), x + P(6), y - P(5), fill=on_color(ACCENT), width=P(2))
             elif active:
                 pulse = (math.sin(now * 4.2) + 1) / 2
                 rr = r + P(2) + pulse * P(5)
-                self.create_oval(x - rr, y - rr, x + rr, y + rr, outline=mix(ACCENT, PANEL, .45 + .4 * pulse),
-                                 width=P(2))
+                self.create_oval(
+                    x - rr, y - rr, x + rr, y + rr, outline=mix(ACCENT, PANEL, 0.45 + 0.4 * pulse), width=P(2)
+                )
                 self.create_oval(x - r, y - r, x + r, y + r, fill=PANEL, outline=ACCENT, width=P(2))
                 self.create_oval(x - P(4), y - P(4), x + P(4), y + P(4), fill=ACCENT, outline="")
             else:
                 self.create_oval(x - r, y - r, x + r, y + r, fill=PANEL, outline=BORDER, width=P(2))
                 self.create_text(x, y, text=str(i + 1), fill=MUTED, font=FONT_SM)
-            self.create_text(x, y + P(28), text=ETAPAS[i], fill=TEXT if (done or active) else MUTED,
-                             font=FONT_B if active else FONT_SM)
+            self.create_text(
+                x,
+                y + P(28),
+                text=ETAPAS[i],
+                fill=TEXT if (done or active) else MUTED,
+                font=FONT_B if active else FONT_SM,
+            )
 
         x1, x2, by, bh = P(26), w - P(26), P(90), P(10)
         cy, rad = by + bh / 2, bh / 2
-        self.create_line(x1 + rad, cy, x2 - rad, cy, fill=PANEL2 if TEMA == "oscuro" else BORDER,
-                         width=bh, capstyle="round")
+        self.create_line(
+            x1 + rad, cy, x2 - rad, cy, fill=PANEL2 if TEMA == "oscuro" else BORDER, width=bh, capstyle="round"
+        )
         fw = (x2 - x1) * max(0.0, min(1.0, self.shown))
         if self.indet and self.running:
             fw = max(fw, P(26))
@@ -496,10 +576,9 @@ class Dash(tk.Canvas):
                 pos = fa + ((now * 0.9) % 1.5 - 0.25) * (fb - fa + band) - band / 2
                 a, b = max(fa, pos), min(fb, pos + band)
                 if b - a > P(4):
-                    self.create_line(a, cy, b, cy, fill=mix(ACCENT, "#FFFFFF", .45), width=bh - P(4),
-                                     capstyle="round")
+                    self.create_line(a, cy, b, cy, fill=mix(ACCENT, "#FFFFFF", 0.45), width=bh - P(4), capstyle="round")
 
-        pct = "100%" if self.finished else ("" if (self.indet and self.shown < .005) else f"{int(self.shown * 100)}%")
+        pct = "100%" if self.finished else ("" if (self.indet and self.shown < 0.005) else f"{int(self.shown * 100)}%")
         self.create_text(x1, P(120), text=self.status, anchor="w", fill=TEXT, font=FONT_B)
         self.create_text(x2, P(120), text=pct, anchor="e", fill=ACC_TXT, font=FONT_B)
         self.create_text(x1, P(140), text=self.detail, anchor="w", fill=MUTED, font=FONT_SM)
@@ -570,7 +649,7 @@ class Preview(tk.Canvas):
         pw = min(w - P(48), P(680))
         px, py = (w - pw) / 2, P(14)
         ph = h - py - foot
-        sh = mix(PANEL, "#000000", .22 if TEMA == "oscuro" else .09)
+        sh = mix(PANEL, "#000000", 0.22 if TEMA == "oscuro" else 0.09)
         rrect(self, px + P(2), py + P(4), px + pw + P(2), py + ph + P(4), P(5), fill=sh, outline="")
         self.create_rectangle(px, py, px + pw, py + ph, fill=PAPEL, outline=PAPEL_LINEA)
 
@@ -579,40 +658,56 @@ class Preview(tk.Canvas):
         self.create_rectangle(px, hy, px + refw, hy + rh, fill=PAPEL_HEAD, outline=PAPEL_LINEA)
         self.create_rectangle(px + refw, hy, px + pw, hy + rh, fill=PAPEL_HEAD, outline=PAPEL_LINEA)
         self.create_text(px + P(6), hy + rh / 2, text="Referencia", anchor="w", fill=PAPEL_TXT, font=FONT_ROWB)
-        self.create_text(px + refw + P(6), hy + rh / 2, text="Nombre del artículo", anchor="w",
-                         fill=PAPEL_TXT, font=FONT_ROWB)
+        self.create_text(
+            px + refw + P(6), hy + rh / 2, text="Nombre del artículo", anchor="w", fill=PAPEL_TXT, font=FONT_ROWB
+        )
 
         n_fit = max(1, int((ph - P(26) - rh - P(6)) // rh))
         filas_mostrar = self.rows
         if self.filtro:
-            filas_mostrar = [r for r in self.rows if self.filtro in (r[0] or "").lower() or self.filtro in (r[1] or "").lower()]
+            filas_mostrar = [
+                r for r in self.rows if self.filtro in (r[0] or "").lower() or self.filtro in (r[1] or "").lower()
+            ]
 
         if self.mode == "idle" or not filas_mostrar:
-            anchos = (.62, .85, .48, .74, .9, .55, .7, .41, .8, .6)
+            anchos = (0.62, 0.85, 0.48, 0.74, 0.9, 0.55, 0.7, 0.41, 0.8, 0.6)
             for k in range(n_fit):
                 y = hy + rh * (k + 1)
                 self.create_rectangle(px, y, px + refw, y + rh, fill=PAPEL, outline=PAPEL_LINEA)
                 self.create_rectangle(px + refw, y, px + pw, y + rh, fill=PAPEL, outline=PAPEL_LINEA)
-                self.create_rectangle(px + P(6), y + P(6), px + P(6) + refw * .5, y + rh - P(6),
-                                      fill="#EEEEF1", outline="")
+                self.create_rectangle(
+                    px + P(6), y + P(6), px + P(6) + refw * 0.5, y + rh - P(6), fill="#EEEEF1", outline=""
+                )
                 bw = (pw - refw - P(14)) * anchos[k % len(anchos)]
-                self.create_rectangle(px + refw + P(6), y + P(6), px + refw + P(6) + bw, y + rh - P(6),
-                                      fill="#EEEEF1", outline="")
+                self.create_rectangle(
+                    px + refw + P(6), y + P(6), px + refw + P(6) + bw, y + rh - P(6), fill="#EEEEF1", outline=""
+                )
         else:
             vis = filas_mostrar[-n_fit:]
             for k, (cod, nom) in enumerate(vis):
                 y = hy + rh * (k + 1)
                 last = (k == len(vis) - 1) and self.mode in ("live", "export") and not self.filtro
-                fill = mix(PAPEL, ACCENT, .17) if last else PAPEL
+                fill = mix(PAPEL, ACCENT, 0.17) if last else PAPEL
                 self.create_rectangle(px, y, px + refw, y + rh, fill=fill, outline=PAPEL_LINEA)
                 self.create_rectangle(px + refw, y, px + pw, y + rh, fill=fill, outline=PAPEL_LINEA)
                 if last:
                     self.create_rectangle(px, y, px + P(3), y + rh, fill=ACCENT, outline="")
-                self.create_text(px + P(7), y + rh / 2, text=self._fit(cod or "…", refw - P(12), self.f),
-                                 anchor="w", fill=PAPEL_TXT, font=FONT_ROW)
-                self.create_text(px + refw + P(6), y + rh / 2,
-                                 text=self._fit(nom or "…", pw - refw - P(12), self.f),
-                                 anchor="w", fill=PAPEL_TXT, font=FONT_ROW)
+                self.create_text(
+                    px + P(7),
+                    y + rh / 2,
+                    text=self._fit(cod or "…", refw - P(12), self.f),
+                    anchor="w",
+                    fill=PAPEL_TXT,
+                    font=FONT_ROW,
+                )
+                self.create_text(
+                    px + refw + P(6),
+                    y + rh / 2,
+                    text=self._fit(nom or "…", pw - refw - P(12), self.f),
+                    anchor="w",
+                    fill=PAPEL_TXT,
+                    font=FONT_ROW,
+                )
 
         caption_txt = self.caption
         if self.filtro:
@@ -621,11 +716,13 @@ class Preview(tk.Canvas):
 
         if self.frac is not None and not self.filtro:
             bx1, bx2, by = px + P(4), px + pw - P(4), h - P(14)
-            self.create_line(bx1, by, bx2, by, fill=PANEL2 if TEMA == "oscuro" else BORDER, width=P(6),
-                             capstyle="round")
+            self.create_line(
+                bx1, by, bx2, by, fill=PANEL2 if TEMA == "oscuro" else BORDER, width=P(6), capstyle="round"
+            )
             if self.frac > 0.005:
-                self.create_line(bx1, by, bx1 + (bx2 - bx1) * min(1, self.frac), by, fill=ACCENT,
-                                 width=P(6), capstyle="round")
+                self.create_line(
+                    bx1, by, bx1 + (bx2 - bx1) * min(1, self.frac), by, fill=ACCENT, width=P(6), capstyle="round"
+                )
 
 
 class Splash(tk.Toplevel):
@@ -652,18 +749,21 @@ class Splash(tk.Toplevel):
         for k in range(2):
             ph = (t * 0.8 + k * 0.5) % 1.0
             r = P(37) + ph * P(32)
-            c.create_oval(cx - r, cy - r, cx + r, cy + r, outline=mix(ACCENT, BG, .3 + .7 * ph), width=P(2))
+            c.create_oval(cx - r, cy - r, cx + r, cy + r, outline=mix(ACCENT, BG, 0.3 + 0.7 * ph), width=P(2))
         s = P(64)
         x0, y0 = cx - s / 2, cy - s / 2
-        rrect(c, x0, y0, x0 + s, y0 + s, int(s * .28), fill=ACCENT, outline="")
-        c.create_polygon([x0 + vx * s if i % 2 == 0 else y0 + vx * s
-                          for p in BOLT for i, vx in enumerate(p)], fill=on_color(ACCENT), outline="")
+        rrect(c, x0, y0, x0 + s, y0 + s, int(s * 0.28), fill=ACCENT, outline="")
+        c.create_polygon(
+            [x0 + vx * s if i % 2 == 0 else y0 + vx * s for p in BOLT for i, vx in enumerate(p)],
+            fill=on_color(ACCENT),
+            outline="",
+        )
         c.create_text(cx, P(170), text="Inventario Electro Misiones", fill=TEXT, font=("Segoe UI", 15, "bold"))
         c.create_text(cx, P(196), text="Cargando" + "." * (int(t * 3) % 4), fill=MUTED, font=FONT_SM)
         bx1, bx2, by = cx - P(90), cx + P(90), P(228)
         c.create_line(bx1, by, bx2, by, fill=PANEL2 if TEMA == "oscuro" else BORDER, width=P(6), capstyle="round")
         pos = ((t * 0.9) % 1.4) - 0.2
-        a, b = bx1 + max(0, pos) * (bx2 - bx1), bx1 + min(1, pos + .35) * (bx2 - bx1)
+        a, b = bx1 + max(0, pos) * (bx2 - bx1), bx1 + min(1, pos + 0.35) * (bx2 - bx1)
         if b - a > P(6):
             c.create_line(a, by, b, by, fill=ACCENT, width=P(6), capstyle="round")
         self.after(33, self._anim)
@@ -694,8 +794,12 @@ class Ajustes(tk.Toplevel):
         r = tk.Frame(body, bg=BG)
         r.pack(fill="x", pady=P(4))
         tk.Label(r, text="Tema", font=FONT_UI, fg=TEXT, bg=BG).pack(side="left")
-        self.seg = Seg(r, ["Oscuro", "Claro"], 0 if TEMA == "oscuro" else 1,
-                       lambda i: app.set_tema("oscuro" if i == 0 else "claro"))
+        self.seg = Seg(
+            r,
+            ["Oscuro", "Claro"],
+            0 if TEMA == "oscuro" else 1,
+            lambda i: app.set_tema("oscuro" if i == 0 else "claro"),
+        )
         self.seg.pack(side="right")
 
         self._sec(body, "CONEXIÓN")
@@ -708,8 +812,9 @@ class Ajustes(tk.Toplevel):
         self.lbl.pack(side="right")
         self.b_minus = Btn(r, "−", lambda: self._w(-1), w=34, h=34)
         self.b_minus.pack(side="right")
-        tk.Label(body, text="Bajá este número si el sitio devuelve errores 429 / 403.", font=FONT_SM,
-                 fg=MUTED, bg=BG).pack(anchor="w", pady=(0, P(10)))
+        tk.Label(
+            body, text="Bajá este número si el sitio devuelve errores 429 / 403.", font=FONT_SM, fg=MUTED, bg=BG
+        ).pack(anchor="w", pady=(0, P(10)))
 
         tk.Label(body, text="URL del sitio", font=FONT_UI, fg=TEXT, bg=BG).pack(anchor="w")
         r = tk.Frame(body, bg=BG)
@@ -718,22 +823,34 @@ class Ajustes(tk.Toplevel):
         ef.pack(side="left", fill="x", expand=True)
         inner = tk.Frame(ef, bg=PANEL2)
         inner.pack(fill="x", padx=1, pady=1)
-        self.ent = tk.Entry(inner, textvariable=self.var, font=FONT_UI, bg=PANEL2, fg=TEXT,
-                            insertbackground=TEXT, relief="flat", bd=0, highlightthickness=0,
-                            disabledbackground=PANEL2, disabledforeground=MUTED)
+        self.ent = tk.Entry(
+            inner,
+            textvariable=self.var,
+            font=FONT_UI,
+            bg=PANEL2,
+            fg=TEXT,
+            insertbackground=TEXT,
+            relief="flat",
+            bd=0,
+            highlightthickness=0,
+            disabledbackground=PANEL2,
+            disabledforeground=MUTED,
+        )
         self.ent.pack(fill="x", padx=P(10), pady=P(9))
         self.b_probar = Btn(r, "Probar", self._probar, w=90, h=38)
         self.b_probar.pack(side="left", padx=(P(10), 0))
-        self.status = tk.Label(body, text="", font=FONT_SM, fg=MUTED, bg=BG, anchor="w", justify="left",
-                               wraplength=P(440))
+        self.status = tk.Label(
+            body, text="", font=FONT_SM, fg=MUTED, bg=BG, anchor="w", justify="left", wraplength=P(440)
+        )
         self.status.pack(fill="x", pady=(P(6), 0))
 
         if self.lock:
             self.ent.configure(state="disabled")
             for b in (self.b_plus, self.b_minus, self.b_probar):
                 b.set_enabled(False)
-            self.status.configure(text="Hay una corrida en curso: la conexión se puede cambiar cuando termine.",
-                                  fg=WARN)
+            self.status.configure(
+                text="Hay una corrida en curso: la conexión se puede cambiar cuando termine.", fg=WARN
+            )
 
         foot = tk.Frame(body, bg=BG)
         foot.pack(fill="x", pady=(P(22), 0))
@@ -789,6 +906,7 @@ class Ajustes(tk.Toplevel):
                 self.app.q.put(("probe", True, "Sitio accesible · PrestaShop detectado."))
             else:
                 self.app.q.put(("probe", None, "Sitio accesible, pero no se detectó PrestaShop."))
+
         threading.Thread(target=trabajo, daemon=True).start()
 
     def set_probe(self, ok, txt):
@@ -808,132 +926,6 @@ class Ajustes(tk.Toplevel):
         self.grab_release()
         self.app.ajustes = None
         self.destroy()
-
-
-class Cancelado(Exception):
-    pass
-
-
-def correr(fn, items, workers, on_result, q, idx, stop, prods, reciente):
-    total = len(items)
-    if not total:
-        return
-    ex = ThreadPoolExecutor(max_workers=workers)
-    futs = {ex.submit(fn, it): it for it in items}
-    hechos, ultimo = 0, 0.0
-    try:
-        for fut in as_completed(futs):
-            if stop.is_set():
-                raise Cancelado()
-            hechos += 1
-            try:
-                on_result(futs[fut], fut.result())
-            except Exception as e:
-                core.ERRORES.append(f"{type(e).__name__}: {e}")
-            ahora = time.time()
-            if ahora - ultimo > 0.15 or hechos == total:
-                ultimo = ahora
-                q.put(("prog", idx, hechos, total, len(prods), len(core.ERRORES), list(reciente)))
-    finally:
-        ex.shutdown(wait=False, cancel_futures=True)
-
-
-def pipeline(carpeta, workers, reiniciar, q, stop):
-    prods, reciente = {}, deque(maxlen=48)
-
-    def log(nivel, txt):
-        q.put(("log", nivel, txt))
-
-    try:
-        core.ERRORES.clear()
-        core.configurar_sesion(workers)
-        core.PROGRESO = os.path.join(carpeta, "progreso_inventario.json")
-        ruta_historico = os.path.join(carpeta, "inventario_anterior.json")
-        anterior = core.cargar(ruta_historico)
-
-        if reiniciar and os.path.exists(core.PROGRESO):
-            os.remove(core.PROGRESO)
-        prods = core.cargar(core.PROGRESO)
-        if prods:
-            log("info", f"Retomando con {len(prods)} productos guardados")
-
-        q.put(("paso", 0, "Detectando categorías del sitio…", True))
-        cats = core.descubrir_categorias()
-        if len(cats) <= 1:
-            raise RuntimeError("No pude leer el menú del sitio. ¿Hay conexión o la URL es correcta?")
-        log("ok", f"{len(cats)} categorías detectadas")
-        if stop.is_set():
-            raise Cancelado()
-
-        def on_cat(it, res):
-            for pid, d in res.items():
-                if pid not in prods:
-                    reciente.append((d["codigo"], d["nombre"]))
-            core.fusionar(prods, res)
-
-        q.put(("paso", 1, "Escaneando listados de productos…", False))
-        correr(core.escanear_categoria, list(cats.values()), workers, on_cat, q, 1, stop, prods, reciente)
-        core.guardar(prods, core.PROGRESO)
-        log("ok", f"{len(prods)} productos únicos encontrados")
-
-        q.put(("paso", 2, "Buscando URLs extra en el sitemap…", True))
-        extra = core.urls_desde_sitemap()
-        core.fusionar(prods, {pid: {"url": u, "nombre": "", "codigo": ""} for pid, u in extra.items()})
-        core.guardar(prods, core.PROGRESO)
-        pend = [(pid, d["url"]) for pid, d in prods.items() if not d.get("codigo")]
-        if pend:
-            log("info", f"{len(pend)} productos sin referencia en el listado: leyendo fichas")
-            q.put(("paso", 2, "Leyendo fichas individuales…", False))
-            n = {"v": 0}
-
-            def on_ficha(it, res):
-                if res:
-                    core.fusionar(prods, {it[0]: {"url": it[1], **res}})
-                    reciente.append((res["codigo"], res["nombre"] or prods[it[0]]["nombre"]))
-                n["v"] += 1
-                if n["v"] % 200 == 0:
-                    core.guardar(prods, core.PROGRESO)
-
-            correr(lambda it: core.extraer_ficha(it[1]), pend, workers, on_ficha, q, 2, stop, prods, reciente)
-            core.guardar(prods, core.PROGRESO)
-        else:
-            log("ok", "Todas las referencias vinieron en los listados")
-
-        if stop.is_set():
-            raise Cancelado()
-        for d in prods.values():
-            if not d["nombre"]:
-                d["nombre"] = os.path.basename(urlparse(d["url"]).path).split("-", 1)[-1] \
-                    .replace(".html", "").replace("_", " ")
-        lista = sorted(prods.values(), key=lambda d: d["nombre"].lower())
-        sin_ref = sum(1 for d in lista if not d["codigo"])
-        total = len(lista)
-        pdf = os.path.join(carpeta, "inventario_electromisiones.pdf")
-
-        q.put(("paso", 3, "Generando el PDF…", False))
-        q.put(("export", total, -(-total // FILAS_PAGINA)))
-
-        def cb(i, tot, pagina):
-            ventana = [(p["codigo"] or "S/REF", p["nombre"]) for p in lista[max(0, i - 48):i]]
-            q.put(("pdf", i, tot, pagina, ventana))
-
-        paginas = core.generar_pdf(lista, pdf, progreso=cb)
-        core.generar_csv(lista, os.path.join(carpeta, "inventario_electromisiones.csv"))
-
-        diff = core.calcular_diferencias(anterior, prods)
-        core.guardar(prods, ruta_historico)
-
-        todas_las_filas = [(p["codigo"] or "S/REF", p["nombre"]) for p in lista]
-        q.put(("fin", total, sin_ref, len(core.ERRORES), pdf, list(core.ERRORES[-3:]), paginas, todas_las_filas, diff))
-
-    except Cancelado:
-        try:
-            core.guardar(prods, core.PROGRESO)
-        except Exception:
-            pass
-        q.put(("cancelado", len(prods)))
-    except Exception as e:
-        q.put(("error", f"{type(e).__name__}: {e}"))
 
 
 class App(tk.Tk):
@@ -994,10 +986,25 @@ class App(tk.Tk):
     def _estilos(self):
         st = ttk.Style(self)
         st.theme_use("clam")
-        st.layout("Dark.Vertical.TScrollbar", [("Vertical.Scrollbar.trough", {
-            "sticky": "ns", "children": [("Vertical.Scrollbar.thumb", {"expand": "1", "sticky": "nswe"})]})])
-        st.configure("Dark.Vertical.TScrollbar", background=BORDER, troughcolor=PANEL, bordercolor=PANEL,
-                     lightcolor=BORDER, darkcolor=BORDER, relief="flat", width=P(8))
+        st.layout(
+            "Dark.Vertical.TScrollbar",
+            [
+                (
+                    "Vertical.Scrollbar.trough",
+                    {"sticky": "ns", "children": [("Vertical.Scrollbar.thumb", {"expand": "1", "sticky": "nswe"})]},
+                )
+            ],
+        )
+        st.configure(
+            "Dark.Vertical.TScrollbar",
+            background=BORDER,
+            troughcolor=PANEL,
+            bordercolor=PANEL,
+            lightcolor=BORDER,
+            darkcolor=BORDER,
+            relief="flat",
+            width=P(8),
+        )
         st.map("Dark.Vertical.TScrollbar", background=[("active", MUTED)])
 
     def _titlebar(self, win):
@@ -1031,8 +1038,9 @@ class App(tk.Tk):
         cards = tk.Frame(root, bg=BG)
         cards.pack(fill="x", pady=(P(18), 0))
         self.cards = {}
-        for i, (k, t, v) in enumerate([("prod", "PRODUCTOS", "0"), ("vel", "VELOCIDAD", "—"),
-                                       ("time", "TIEMPO", "0:00"), ("err", "ERRORES", "0")]):
+        for i, (k, t, v) in enumerate(
+            [("prod", "PRODUCTOS", "0"), ("vel", "VELOCIDAD", "—"), ("time", "TIEMPO", "0:00"), ("err", "ERRORES", "0")]
+        ):
             cards.columnconfigure(i, weight=1, uniform="c")
             c = Card(cards, t)
             c.text = v
@@ -1053,7 +1061,9 @@ class App(tk.Tk):
         self.toggle = Toggle(opt, self.cfg.get("reiniciar", True))
         self.toggle.pack(side="left")
         tk.Label(opt, text="Empezar de cero", font=FONT_UI, fg=TEXT, bg=BG).pack(side="left", padx=P(10))
-        tk.Label(opt, text="(si lo apagás, retoma el progreso guardado)", font=FONT_SM, fg=MUTED, bg=BG).pack(side="left")
+        tk.Label(opt, text="(si lo apagás, retoma el progreso guardado)", font=FONT_SM, fg=MUTED, bg=BG).pack(
+            side="left"
+        )
 
         act = tk.Frame(root, bg=BG)
         act.pack(fill="x", pady=(P(14), 0))
@@ -1080,8 +1090,18 @@ class App(tk.Tk):
         inner_s.pack(padx=1, pady=1)
         self.var_search = tk.StringVar()
         self.var_search.trace_add("write", lambda *_: self.preview.set_filtro(self.var_search.get()))
-        self.ent_search = tk.Entry(inner_s, textvariable=self.var_search, font=FONT_SM, bg=PANEL2, fg=TEXT,
-                                   insertbackground=TEXT, relief="flat", bd=0, highlightthickness=0, width=24)
+        self.ent_search = tk.Entry(
+            inner_s,
+            textvariable=self.var_search,
+            font=FONT_SM,
+            bg=PANEL2,
+            fg=TEXT,
+            insertbackground=TEXT,
+            relief="flat",
+            bd=0,
+            highlightthickness=0,
+            width=24,
+        )
         self.ent_search.pack(side="left", padx=P(8), pady=P(4))
         tk.Label(inner_s, text="🔍", bg=PANEL2, fg=MUTED, font=FONT_SM).pack(side="right", padx=(0, P(6)))
 
@@ -1098,8 +1118,21 @@ class App(tk.Tk):
         self.f_log.grid(row=0, column=0, sticky="nsew")
         inner = tk.Frame(self.f_log, bg=PANEL)
         inner.pack(fill="both", expand=True, padx=1, pady=1)
-        self.txt = tk.Text(inner, bg=PANEL, fg=TEXT, font=FONT_MONO, bd=0, highlightthickness=0, wrap="word",
-                           padx=P(12), pady=P(10), state="disabled", insertwidth=0, height=6, spacing1=P(2))
+        self.txt = tk.Text(
+            inner,
+            bg=PANEL,
+            fg=TEXT,
+            font=FONT_MONO,
+            bd=0,
+            highlightthickness=0,
+            wrap="word",
+            padx=P(12),
+            pady=P(10),
+            state="disabled",
+            insertwidth=0,
+            height=6,
+            spacing1=P(2),
+        )
         sb = ttk.Scrollbar(inner, style="Dark.Vertical.TScrollbar", command=self.txt.yview)
         self.txt.configure(yscrollcommand=sb.set)
         sb.pack(side="right", fill="y")
@@ -1130,8 +1163,17 @@ class App(tk.Tk):
         self.txt.configure(state="disabled")
 
     def _recolor(self, w, m):
-        for opt in ("bg", "background", "fg", "foreground", "highlightbackground", "insertbackground",
-                    "disabledbackground", "disabledforeground", "activebackground"):
+        for opt in (
+            "bg",
+            "background",
+            "fg",
+            "foreground",
+            "highlightbackground",
+            "insertbackground",
+            "disabledbackground",
+            "disabledforeground",
+            "activebackground",
+        ):
             try:
                 v = str(w.cget(opt)).lower()
             except tk.TclError:
@@ -1168,8 +1210,15 @@ class App(tk.Tk):
         self._guardar_cfg()
 
     def _guardar_cfg(self):
-        guardar_cfg({"tema": TEMA, "carpeta": self.pathbox.path, "workers": self.workers,
-                     "reiniciar": self.toggle.value, "url": self.url})
+        guardar_cfg(
+            {
+                "tema": TEMA,
+                "carpeta": self.pathbox.path,
+                "workers": self.workers,
+                "reiniciar": self.toggle.value,
+                "url": self.url,
+            }
+        )
 
     def _abrir_ajustes(self):
         if self.ajustes is None:
@@ -1206,8 +1255,7 @@ class App(tk.Tk):
         if not os.path.isdir(carpeta):
             messagebox.showerror("Carpeta inválida", "Elegí una carpeta que exista.")
             return
-        core.BASE = self.url
-        core.DOMINIO = urlparse(self.url).netloc.lower().replace("www.", "")
+        core.configurar_sitio(self.url)
         self._guardar_cfg()
         self.stop.clear()
         self.last_pdf = ""
@@ -1225,8 +1273,12 @@ class App(tk.Tk):
         self.t0 = time.time()
         self._estado_botones(True)
         self._log("info", f"Inicio · {self.workers} conexiones · {self.url}")
-        threading.Thread(target=pipeline, daemon=True,
-                         args=(carpeta, self.workers, self.toggle.value, self.q, self.stop)).start()
+        threading.Thread(
+            target=core.ejecutar,
+            daemon=True,
+            args=(carpeta, self.workers, self.toggle.value, self.q, self.stop),
+            kwargs={"filas_pagina": FILAS_PAGINA},
+        ).start()
 
     def _cancelar(self):
         self.stop.set()
@@ -1283,7 +1335,8 @@ class App(tk.Tk):
             unidad = "categorías" if i == 1 else "fichas"
             d.status = f"{ETAPAS[i]}  ·  {fmt_n(hechos)} / {fmt_n(total)} {unidad}"
             d.detail = f"{rate:.1f} {unidad}/s" + (
-                f"  ·  ~{fmt_t((total - hechos) / rate)} restante" if rate > 0.05 else "")
+                f"  ·  ~{fmt_t((total - hechos) / rate)} restante" if rate > 0.05 else ""
+            )
             self.cards["prod"].set_number(prods)
             self.cards["vel"].set_text(f"{rate:.1f}/s")
             self.cards["err"].set_text(fmt_n(errs), "err" if errs else None)
@@ -1293,8 +1346,13 @@ class App(tk.Tk):
             self.export_total, self.export_pages = total, pages
             self.cards["prod"].set_number(total)
             self.cards["vel"].set_text("—")
-            self.preview.show([], f"Preparando {fmt_n(total)} artículos…", frac=0.0, mode="export",
-                              titulo=f"Inventario Electro Misiones - {fmt_n(total)} artículos")
+            self.preview.show(
+                [],
+                f"Preparando {fmt_n(total)} artículos…",
+                frac=0.0,
+                mode="export",
+                titulo=f"Inventario Electro Misiones - {fmt_n(total)} artículos",
+            )
             d.indet = False
             d.detail = f"~{fmt_n(pages)} páginas"
         elif k == "pdf":
@@ -1303,8 +1361,12 @@ class App(tk.Tk):
             d.target = PESOS[3][0] + (PESOS[3][1] - PESOS[3][0]) * 0.92 * i / tot
             d.status = f"Exportar  ·  página {fmt_n(pagina)} de ~{fmt_n(self.export_pages)}"
             d.detail = f"{fmt_n(i)} / {fmt_n(tot)} artículos escritos"
-            self.preview.show(rows, f"Escribiendo el PDF · página {fmt_n(pagina)} de ~{fmt_n(self.export_pages)}",
-                              frac=i / tot, mode="export")
+            self.preview.show(
+                rows,
+                f"Escribiendo el PDF · página {fmt_n(pagina)} de ~{fmt_n(self.export_pages)}",
+                frac=i / tot,
+                mode="export",
+            )
         elif k == "fin":
             _, n, sin_ref, errs, pdf, ult, paginas, todas_las_filas, diff = m
             seg = time.time() - self.t0
@@ -1313,18 +1375,28 @@ class App(tk.Tk):
             d.status = f"Listo  ·  {fmt_n(n)} artículos en {fmt_t(seg)}"
 
             if diff.get("hay_anterior"):
-                d.detail = (f"{fmt_n(paginas)} págs · Cambios vs corrida anterior: "
-                            f"+{diff['nuevos']} nuevos, -{diff['bajas']} bajas, ~{diff['modificados']} editados")
-                self._log("info", f"Comparativa con anterior: +{diff['nuevos']} altas, "
-                                  f"-{diff['bajas']} bajas, {diff['modificados']} modificados.")
+                d.detail = (
+                    f"{fmt_n(paginas)} págs · Cambios vs corrida anterior: "
+                    f"+{diff['nuevos']} nuevos, -{diff['bajas']} bajas, ~{diff['modificados']} editados"
+                )
+                self._log(
+                    "info",
+                    f"Comparativa con anterior: +{diff['nuevos']} altas, "
+                    f"-{diff['bajas']} bajas, {diff['modificados']} modificados.",
+                )
             else:
                 d.detail = f"{fmt_n(paginas)} páginas · PDF y CSV guardados en la carpeta elegida"
 
             self.cards["prod"].set_number(n)
             self.cards["vel"].set_text("—")
             self.cards["time"].set_text(fmt_t(seg), "ok")
-            self.preview.show(todas_las_filas, f"PDF listo · {fmt_n(paginas)} páginas (podés buscar arriba a la derecha)",
-                              frac=1.0, mode="done", titulo=f"Inventario Electro Misiones - {fmt_n(n)} artículos")
+            self.preview.show(
+                todas_las_filas,
+                f"PDF listo · {fmt_n(paginas)} páginas (podés buscar arriba a la derecha)",
+                frac=1.0,
+                mode="done",
+                titulo=f"Inventario Electro Misiones - {fmt_n(n)} artículos",
+            )
             self._log("ok", f"Listo: {fmt_n(n)} artículos, {fmt_n(paginas)} páginas en {fmt_t(seg)}")
             if sin_ref:
                 self._log("warn", f"{sin_ref} artículos sin referencia (salen como S/REF en el PDF)")
@@ -1333,6 +1405,7 @@ class App(tk.Tk):
             self._estado_botones(False)
             try:
                 import winsound
+
                 winsound.MessageBeep(winsound.MB_ICONASTERISK)
             except Exception:
                 pass

@@ -1,0 +1,19 @@
+[project]
+name = "inventario-electromisiones"
+version = "1.1.0"
+description = "Extractor de catálogos PrestaShop con interfaz Tkinter y exportación a PDF y CSV."
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Braian Wolkowyski" }]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# E701/E702: la interfaz usa sentencias cortas en una línea a propósito
+ignore = ["E701", "E702"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
