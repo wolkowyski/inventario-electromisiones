@@ -1,129 +1,110 @@
-# ⚡ Inventario Electro Misiones
+# Inventario Electro Misiones
 
-> Herramienta automatizada de scraping y generación de inventarios para catálogos PrestaShop, con interfaz gráfica moderna en Tkinter, vista previa interactiva y exportación a PDF y CSV.
-
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
-[![GUI](https://img.shields.io/badge/GUI-Tkinter%20(Pure)-orange)](#-interfaz-gráfica)
+[![Tests](https://github.com/wolkowyski/inventario-electromisiones/actions/workflows/tests.yml/badge.svg)](https://github.com/wolkowyski/inventario-electromisiones/actions/workflows/tests.yml)
+[![Ejecutable](https://github.com/wolkowyski/inventario-electromisiones/actions/workflows/exe.yml/badge.svg)](https://github.com/wolkowyski/inventario-electromisiones/actions/workflows/exe.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Output](https://img.shields.io/badge/Export-PDF%20%7C%20CSV-green)](#-archivos-de-salida)
 
-**[⬇ Descargar para Windows](https://github.com/wolkowyski/inventario-electromisiones/releases/latest)**: un único `.exe`, sin instalar Python.
+**Extrae el catálogo completo de una tienda PrestaShop (referencia, nombre y enlace de cada artículo) y lo entrega en un PDF para imprimir y buscar, un CSV para Excel y un reporte de qué cambió desde la última corrida.**
 
-![Interfaz en tema oscuro](docs/captura-oscuro.png)
+Lo hice para un cliente real: [Electro Misiones](https://www.electromisiones.com.ar), una casa de materiales eléctricos con miles de artículos en su tienda online (solo la categoría *Materiales eléctricos* tiene más de 4.000).
 
----
-
-## 📌 Descripción
-
-Esta aplicación permite extraer el catálogo completo de productos de tiendas web basadas en PrestaShop (configurada por defecto para [Electro Misiones](https://www.electromisiones.com.ar)), resolviendo códigos de referencia comercial (SKU), nombres de artículos y enlaces canónicos.
-
-Cuenta con un motor de scraping multihilo optimizado, un dashboard de monitoreo en tiempo real, un comparador inteligente de stock entre ejecuciones y generación de documentos listos para impresión y consulta rápida.
-
----
-
-## ✨ Características principales
-
-### 🚀 Extracción concurrente y resiliente
-
-- Paginación directa consumiendo los endpoints JSON de PrestaShop, con fallback automático a parsing HTML mediante BeautifulSoup.
-- Ingesta paralela mediante `ThreadPoolExecutor`, con control configurable de conexiones simultáneas (*workers*) para reducir la probabilidad de errores HTTP 429/403.
-- Extracción complementaria desde `sitemap.xml` para capturar artículos que no figuren en los menús de categorías.
-- Lectura selectiva de fichas individuales únicamente para los productos que no expongan su referencia en los listados generales.
-
-### 🖥️ Interfaz gráfica moderna (Tkinter puro)
-
-- Funciona de forma nativa sin dependencias pesadas de entornos visuales externos.
-- Selector de tema **oscuro/claro**, con cambio dinámico en caliente y adaptación de la barra de título en Windows 10/11.
-- Vista previa interactiva de hoja tipo PDF, con animación y desplazamiento en tiempo real mientras avanza la descarga.
-- **Buscador instantáneo** integrado en la vista previa para consultar referencias y nombres sin necesidad de abrir visores externos.
-- Escala gráfica adaptativa (*DPI Aware*) para monitores Full HD y 4K.
+**[Descargar para Windows](https://github.com/wolkowyski/inventario-electromisiones/releases/latest)**: un único `.exe`, sin instalar Python. Lo compila GitHub Actions a partir del código de cada versión y va acompañado de su suma SHA-256.
 
 | Tema oscuro | Tema claro |
 |---|---|
-| ![Tema oscuro](docs/captura-oscuro.png) | ![Tema claro](docs/captura-claro.png) |
+| ![Interfaz en tema oscuro](docs/captura-oscuro.png) | ![Interfaz en tema claro](docs/captura-claro.png) |
 
-### 📊 Auditoría y comparativa de cambios
+## Qué hace
 
-- Compara automáticamente el inventario actual con la ejecución previa mediante `inventario_anterior.json`.
-- Informa métricas detalladas: altas de nuevos productos, bajas de artículos discontinuados y modificaciones de nombres o códigos de referencia.
+1. **Detecta las categorías** leyendo el menú de la tienda.
+2. **Recorre los listados en paralelo** usando el endpoint JSON que PrestaShop expone para su paginación. Si una categoría no responde JSON, lee el HTML.
+3. **Busca en el `sitemap.xml`** los artículos que no aparecen en ningún menú.
+4. **Lee la ficha individual** solo de los artículos que no traen la referencia en el listado. Prueba cuatro fuentes en orden: el JSON `data-product`, el marcado de la ficha, el `ld+json` y el texto "Referencia:".
+5. **Exporta** los resultados y compara con la corrida anterior.
 
-### 📄 Archivos de salida profesionales
+| Archivo | Contenido |
+|---|---|
+| `inventario_electromisiones.pdf` | Tabla A–Z con referencia y nombre, encabezado y número de página en cada hoja. Se puede buscar con `Ctrl + F` |
+| `inventario_electromisiones.csv` | Referencia, nombre y URL, separado por `;` y en UTF-8 con BOM para que Excel muestre bien las tildes |
+| `cambios_inventario.csv` | A partir de la segunda corrida: cada **alta**, **baja** y **modificación** (con la referencia y el nombre anteriores) |
 
-- **PDF tabulado:** formato ordenado alfabéticamente (A–Z), con encabezados por página, paginación continua y compatibilidad con búsqueda por texto (`Ctrl + F`).
-- **CSV estructurado:** delimitado por punto y coma (`;`) y codificado en `utf-8-sig` para abrir directamente en Microsoft Excel sin problemas de tildes o caracteres especiales.
+Si la corrida se corta o se cancela, el progreso queda guardado y la siguiente retoma desde ahí, salvo que se elija *Empezar de cero*.
 
----
+## Uso
 
-## 📁 Estructura del repositorio
+**Interfaz:** abrí el `.exe` (o `python inventario_gui.py`), elegí la carpeta de salida y tocá **Generar inventario**. La vista previa muestra el PDF mientras se arma y tiene un buscador. En la configuración se cambian la cantidad de conexiones y la URL de la tienda.
 
-```text
-inventario-electromisiones/
-├── inventario_gui.py             # Interfaz visual, renderizado, animaciones y buscador
-├── inventario_electromisiones.py # Motor de red, parser PrestaShop, lógica de scraping y exportación
-├── requirements.txt              # Dependencias (incluye PyInstaller para generar el .exe)
-├── .gitignore                    # Reglas de exclusión de binarios, caché y datos locales
-├── docs/                         # Capturas de la interfaz
-├── LICENSE                       # Licencia MIT
-└── README.md                     # Documentación del proyecto
-```
-
-## 🛠️ Instalación y uso local
-
-### Requisitos previos
-
-- Python 3.10 o superior.
-
-### 1. Clonar el repositorio
-
-```bash
-git clone https://github.com/wolkowyski/inventario-electromisiones.git
-cd inventario-electromisiones
-```
-
-### 2. Instalar dependencias
+**Consola:** el mismo motor, sin ventana.
 
 ```bash
 python -m pip install -r requirements.txt
+
+python inventario_electromisiones.py --probar                 # prueba rápida, no escribe archivos
+python inventario_electromisiones.py --carpeta salida         # corrida completa
+python inventario_electromisiones.py --carpeta salida --reiniciar --workers 4
+python inventario_electromisiones.py --url https://otra-tienda.com.ar --carpeta otra
 ```
 
-### 3. Ejecutar la aplicación
+| Opción | Para qué |
+|---|---|
+| `--carpeta` | Dónde guardar PDF, CSV y progreso (por defecto, la carpeta actual) |
+| `--workers` | Conexiones simultáneas, 8 por defecto. Bajalo si la tienda responde 429 o 403 |
+| `--url` | Otra tienda PrestaShop |
+| `--reiniciar` | Descartar el progreso guardado |
+| `--probar` | Leer una página de una categoría y tres fichas para comprobar que todo funciona |
 
-Para iniciar la interfaz gráfica:
+`Ctrl + C` cancela y guarda el progreso.
+
+## Cómo está hecho
+
+```mermaid
+flowchart LR
+    GUI[inventario_gui.py<br/>Tkinter] -- eventos --> Q[(cola)]
+    CLI[consola] -- eventos --> Q
+    GUI & CLI --> M[ejecutar<br/>inventario_electromisiones.py]
+    M --> C[categorías] --> L[listados<br/>ThreadPoolExecutor] --> S[sitemap] --> F[fichas<br/>ThreadPoolExecutor] --> E[PDF · CSV · cambios]
+    M -. progreso .-> Q
+```
+
+- **Motor e interfaz separados.** Todo el recorrido vive en `inventario_electromisiones.py` y avisa su avance con eventos en una cola. La interfaz solo los dibuja, y la consola los imprime. Por eso se puede probar sin abrir ninguna ventana.
+- **Concurrencia con límite.** Los listados y las fichas se piden con un `ThreadPoolExecutor` de N conexiones, sobre una `requests.Session` con reintentos y espera exponencial ante 429/5xx, que respeta el `Retry-After` del servidor.
+- **Progreso a prueba de cortes.** El avance se guarda en JSON con escritura atómica (archivo temporal + `os.replace`).
+- **Interfaz en Tkinter puro**, sin dependencias externas: tema oscuro y claro, escalado para pantallas 4K y vista previa animada del PDF.
+
+```text
+inventario_electromisiones.py   motor: red, parseo, recorrido completo, PDF/CSV y CLI
+inventario_gui.py               interfaz Tkinter
+tests/                          30 tests contra una tienda PrestaShop simulada, sin red
+requirements*.txt               app · desarrollo (pytest, ruff) · compilación (PyInstaller)
+```
+
+## Desarrollo
 
 ```bash
-python inventario_gui.py
+python -m pip install -r requirements-dev.txt
+python -m pytest -v
+ruff check . && ruff format --check .
 ```
 
-También es posible ejecutar el motor directamente desde la línea de comandos:
+Los tests levantan una tienda falsa en memoria: categorías con JSON paginado y con HTML, sitemaps anidados y fichas con cada forma de publicar la referencia. Prueban el recorrido completo, el reporte de cambios entre dos corridas, la cancelación, el reintento con progreso guardado, la tienda caída y la CLI. Corren en Ubuntu y Windows con Python 3.11 y 3.14.
 
-```bash
-# Corrida completa
-python inventario_electromisiones.py
-
-# Prueba rápida (1 categoría y 3 fichas de muestra)
-python inventario_electromisiones.py --probar
-
-# Limitar conexiones en redes lentas o servidores estrictos
-python inventario_electromisiones.py --workers 4
-
-# Borrar el progreso previo y reiniciar desde cero
-python inventario_electromisiones.py --reiniciar
-```
-
-## 📦 Compilación a ejecutable (.exe)
-
-El ejecutable listo está en [Releases](https://github.com/wolkowyski/inventario-electromisiones/releases/latest), con su suma SHA-256. Para generarlo vos mismo con PyInstaller:
+Para compilar el `.exe` a mano (GitHub Actions lo hace solo al publicar una versión):
 
 ```powershell
-python -m pip install pyinstaller
-python -m PyInstaller --noconsole --onefile --name "InventarioElectroMisiones" inventario_gui.py
+python -m pip install -r requirements-build.txt
+python -m PyInstaller --noconsole --onefile --name InventarioElectroMisiones inventario_gui.py
 ```
 
-El ejecutable resultante quedará en la carpeta `dist/` con el nombre `InventarioElectroMisiones.exe`.
+## Límites
 
-## 📄 Licencia
+- Depende del endpoint JSON de listados de PrestaShop (con respaldo en HTML) y del marcado de sus fichas. Está probado contra la tienda de Electro Misiones; otra tienda con un tema muy modificado puede necesitar ajustes.
+- Extrae referencia, nombre y URL. **No toma precios ni stock.**
+- El `.exe` no está firmado: Windows SmartScreen puede pedir *Más información → Ejecutar de todas formas*.
 
-Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+## Licencia
+
+[MIT](LICENSE).
 
 ---
 
