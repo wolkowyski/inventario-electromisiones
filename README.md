@@ -32,11 +32,11 @@
 
 </div>
 
-| <img src="docs/img/icons/store.svg" width="40" alt=""><br>It reads everything | <img src="docs/img/icons/pdf.svg" width="40" alt=""><br>It leaves files, not data | <img src="docs/img/icons/changes.svg" width="40" alt=""><br>It remembers |
+| <img src="docs/img/icons/store.svg" width="40" alt=""><br>It reads everything | <img src="docs/img/icons/pdf.svg" width="40" alt=""><br>It leaves files ready to use | <img src="docs/img/icons/changes.svg" width="40" alt=""><br>It remembers |
 |---|---|---|
-| Every category, every page of every listing, and the articles that no menu shows but the sitemap knows. | A PDF from A to Z, a spreadsheet that Excel opens with its accents, and both ready to search. | It compares with the previous run and says which articles came in, went out or changed. |
+| Every category, every page of every listing, and the articles that no menu shows but the sitemap knows. | A PDF from A to Z, a spreadsheet that Excel opens with its accents, and both can be searched. | It compares with the previous run and says which articles came in, went out or changed. |
 
-I made it for a real client: [Electro Misiones](https://www.electromisiones.com.ar), an electrical supplies shop in Argentina. Its online store has 308 categories in the menu, and one of them alone lists 4,047 articles (December 2026). The people at the counter needed that catalogue on paper, with the reference next to the name, and needed to know what was different from last time.
+I made it for a real client: [Electro Misiones](https://www.electromisiones.com.ar), an electrical supplies shop in Argentina. Its online store has 308 categories in the menu, and one of them alone lists 4,047 articles (December 2026). The PDF puts that catalogue on paper, with the reference next to the name, and the comparison says what is different from last time.
 
 It works for any store made with PrestaShop. It is not a price tracker: it takes the reference, the name and the address of each article, never prices or stock. For that there is [competitor-watch-api](https://github.com/wolkowyski/competitor-watch-api).
 
@@ -136,7 +136,7 @@ Version 1.1 gave one category to each thread. In a store where one category has 
 
 </details>
 
-## From 1.1 to 2.0: faster, and right
+## From 1.1 to 2.0: 37% less time and no false removals
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/measured-dark.svg">
@@ -155,7 +155,7 @@ Both versions read the same invented store on the same computer, three times eac
 
 </details>
 
-Speed was the least of it. These errors were in version 1.1, and each one has a test now:
+Version 1.1 also had these errors. Each one has a test now:
 
 | In 1.1 | In 2.0 |
 |---|---|

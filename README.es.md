@@ -32,11 +32,11 @@
 
 </div>
 
-| <img src="docs/img/icons/store.svg" width="40" alt=""><br>Lee todo | <img src="docs/img/icons/pdf.svg" width="40" alt=""><br>Deja archivos, no datos | <img src="docs/img/icons/changes.svg" width="40" alt=""><br>Se acuerda |
+| <img src="docs/img/icons/store.svg" width="40" alt=""><br>Lee todo | <img src="docs/img/icons/pdf.svg" width="40" alt=""><br>Deja archivos listos para usar | <img src="docs/img/icons/changes.svg" width="40" alt=""><br>Se acuerda |
 |---|---|---|
-| Todas las categorías, todas las páginas de cada listado y los artículos que ningún menú muestra pero el mapa del sitio conoce. | Un PDF de la A a la Z y una planilla que Excel abre con sus tildes, los dos listos para buscar. | Compara con la corrida anterior y dice qué artículos entraron, salieron o cambiaron. |
+| Todas las categorías, todas las páginas de cada listado y los artículos que ningún menú muestra pero el mapa del sitio conoce. | Un PDF de la A a la Z y una planilla que Excel abre con sus tildes. En los dos se puede buscar. | Compara con la corrida anterior y dice qué artículos entraron, salieron o cambiaron. |
 
-Lo hice para un cliente real: [Electro Misiones](https://www.electromisiones.com.ar), una casa de materiales eléctricos. Su tienda tiene 308 categorías en el menú, y una sola lista 4.047 artículos (diciembre de 2026). En el mostrador hacía falta ese catálogo en papel, con la referencia al lado del nombre, y saber qué había cambiado desde la última vez.
+Lo hice para un cliente real: [Electro Misiones](https://www.electromisiones.com.ar), una casa de materiales eléctricos. Su tienda tiene 308 categorías en el menú, y una sola lista 4.047 artículos (diciembre de 2026). El PDF pone ese catálogo en papel, con la referencia al lado del nombre, y la comparación dice qué cambió desde la última vez.
 
 Sirve para cualquier tienda hecha con PrestaShop. No sigue precios: toma la referencia, el nombre y la dirección de cada artículo, nunca precios ni stock. Para eso está [competitor-watch-api](https://github.com/wolkowyski/competitor-watch-api).
 
@@ -136,7 +136,7 @@ La versión 1.1 le daba una categoría a cada hilo. En una tienda donde una cate
 
 </details>
 
-## De la 1.1 a la 2.0: más rápido, y bien
+## De la 1.1 a la 2.0: 37 % menos de tiempo y ninguna baja falsa
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/es/measured-dark.svg">
@@ -155,7 +155,7 @@ Las dos versiones leyeron la misma tienda inventada en la misma computadora, tre
 
 </details>
 
-La velocidad era lo de menos. Estos errores estaban en la versión 1.1, y ahora cada uno tiene su prueba:
+La versión 1.1 también tenía estos errores. Ahora cada uno tiene su prueba:
 
 | En la 1.1 | En la 2.0 |
 |---|---|
