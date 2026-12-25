@@ -1,20 +1,19 @@
-# Entorno y dependencias
+# Environment and dependencies
 __pycache__/
 *.pyc
 .venv/
 venv/
 
-# PyInstaller (evitar subir ejecutables pesados al repo)
+# PyInstaller
 build/
 dist/
 *.spec
 
-# Archivos de salida y progreso
+# What a run leaves
 *.pdf
 *.csv
 progreso_inventario.json*
 inventario_anterior.json*
 .inventario_electromisiones.json
 
-# VS Code
 .vscode/
