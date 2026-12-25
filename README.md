@@ -49,7 +49,7 @@ It works for any store made with PrestaShop. It is not a price tracker: it takes
   <img src="docs/img/changes-light.webp" alt="Typing lampara 12 calida leaves only the matching articles of 4,209. Then the Changes tab shows each article added, removed or modified, with what it said before" width="100%">
 </picture>
 
-| | |
+| To | How |
 |---|---|
 | <img src="docs/img/icons/search.svg" width="28" align="top" alt="">&nbsp; **Find an article** | Search by any piece of the name or the reference. Accents, capitals and order do not matter: `lampara 12 calida` finds *Lámpara LED 12 W luz cálida E27*. |
 | <img src="docs/img/icons/changes.svg" width="28" align="top" alt="">&nbsp; **See what changed** | One tab lists what came in, what went out and what changed, with what it said before. It is also saved as a spreadsheet. |

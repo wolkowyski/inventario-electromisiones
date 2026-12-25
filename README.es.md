@@ -49,7 +49,7 @@ Sirve para cualquier tienda hecha con PrestaShop. No sigue precios: toma la refe
   <img src="docs/img/changes-light.webp" alt="Al escribir lampara 12 calida quedan solo los artículos que coinciden, de 4.209. Después, la pestaña Cambios muestra cada alta, baja y modificación, con lo que decía antes" width="100%">
 </picture>
 
-| | |
+| Para | Cómo |
 |---|---|
 | <img src="docs/img/icons/search.svg" width="28" align="top" alt="">&nbsp; **Encontrar un artículo** | Buscá por cualquier parte del nombre o de la referencia. No importan las tildes, las mayúsculas ni el orden: `lampara 12 calida` encuentra *Lámpara LED 12 W luz cálida E27*. |
 | <img src="docs/img/icons/changes.svg" width="28" align="top" alt="">&nbsp; **Ver qué cambió** | Una pestaña muestra lo que entró, lo que salió y lo que cambió, con lo que decía antes. También queda en una planilla. |

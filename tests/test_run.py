@@ -69,7 +69,7 @@ def test_a_store_that_goes_down_halfway_keeps_the_previous_files(run, store, tmp
     before = (tmp_path / catalog.PREVIOUS_FILE).read_bytes()
     store.fault = lambda path, page: None if path in ("/", "/3-cables") else (403, {})
     store.categories |= {n: f"Rubro {n}" for n in range(20, 40)}
-    events = run()
+    events = run(workers=1)  # one at a time, so that the cables are read before the failures
     assert "dejó de responder" in events.of("error")[0][0]
     assert (tmp_path / catalog.PREVIOUS_FILE).read_bytes() == before
 
