@@ -1,3 +1,3 @@
-# Solo para compilar el .exe de Windows
+# Only to build the .exe for Windows
 -r requirements.txt
 pyinstaller==6.22.3
