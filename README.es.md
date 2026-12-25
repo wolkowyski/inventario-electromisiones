@@ -236,7 +236,7 @@ python -m pytest
 ruff check . && ruff format --check .
 ```
 
-Las 59 pruebas levantan la tienda inventada y le hablan por HTTP de verdad: reintentos, límites, cortes, corridas retomadas, archivos de la versión 1.1 y la ventana misma. Corren en Windows y en Linux, con Python 3.11 y 3.14. GitHub Actions compila el `.exe` en cada pull request, lo abre y hace un inventario entero con él.
+Las 60 pruebas levantan la tienda inventada y le hablan por HTTP de verdad: reintentos, límites, cortes, corridas retomadas, archivos de la versión 1.1 y la ventana misma. Corren en Windows y en Linux, con Python 3.11 y 3.14. GitHub Actions compila el `.exe` en cada pull request, lo abre y hace un inventario entero con él.
 
 ```text
 inventario/

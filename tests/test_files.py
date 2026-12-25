@@ -3,6 +3,7 @@
 import csv
 import json
 import os
+import threading
 
 import pytest
 
@@ -105,17 +106,35 @@ def test_a_damaged_file_counts_as_none(tmp_path, content):
     assert catalog.Previous.load(str(tmp_path), URL).products == {}
 
 
-@pytest.mark.skipif(os.name != "nt", reason="only Windows blocks an open file")
-def test_a_file_open_in_excel_is_noticed(tmp_path):
+windows_only = pytest.mark.skipif(os.name != "nt", reason="only Windows blocks an open file")
+
+
+def hold(path):
+    """Opens the file as Excel does: others can read it, but not write or replace it. Returns how to let it go."""
     import ctypes
 
+    kernel = ctypes.windll.kernel32
+    kernel.CreateFileW.restype = ctypes.c_void_p
+    handle = kernel.CreateFileW(str(path), 0x80000000, 1, None, 3, 0, None)
+    return lambda: kernel.CloseHandle(ctypes.c_void_p(handle))
+
+
+@windows_only
+def test_a_file_open_in_excel_is_noticed(tmp_path):
     path = tmp_path / export.CSV_FILE
     path.write_text("x")
     assert export.open_elsewhere(tmp_path) == []
-    kernel = ctypes.windll.kernel32
-    kernel.CreateFileW.restype = ctypes.c_void_p
-    handle = kernel.CreateFileW(str(path), 0x80000000, 1, None, 3, 0, None)  # reads and lets others only read
+    release = hold(path)
     try:
         assert export.open_elsewhere(tmp_path) == [export.CSV_FILE]
     finally:
-        kernel.CloseHandle(ctypes.c_void_p(handle))
+        release()
+
+
+@windows_only
+def test_saving_waits_for_an_antivirus_or_onedrive(tmp_path):
+    path = tmp_path / catalog.PROGRESS_FILE
+    path.write_text("{}")
+    threading.Timer(0.3, hold(path)).start()
+    catalog.save({"products": BEFORE}, str(path))
+    assert catalog.load(path) == {"products": BEFORE}

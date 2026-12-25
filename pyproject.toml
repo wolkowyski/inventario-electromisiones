@@ -1,6 +1,6 @@
 [project]
 name = "inventario-electromisiones"
-version = "2.0.0"
+version = "2.0.1"
 description = "Turns the catalogue of a PrestaShop store into a PDF, a spreadsheet and a list of what changed."
 requires-python = ">=3.11"
 license = "MIT"

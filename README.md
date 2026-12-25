@@ -236,7 +236,7 @@ python -m pytest
 ruff check . && ruff format --check .
 ```
 
-The 59 tests start the invented store and talk to it over real HTTP: retries, limits, cuts, resuming, files of version 1.1 and the window itself. They run on Windows and Linux, with Python 3.11 and 3.14. GitHub Actions builds the `.exe` on every pull request, opens it and makes a whole inventory with it.
+The 60 tests start the invented store and talk to it over real HTTP: retries, limits, cuts, resuming, files of version 1.1 and the window itself. They run on Windows and Linux, with Python 3.11 and 3.14. GitHub Actions builds the `.exe` on every pull request, opens it and makes a whole inventory with it.
 
 ```text
 inventario/
