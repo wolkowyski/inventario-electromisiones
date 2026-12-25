@@ -1,125 +1,61 @@
-"""A fake PrestaShop store served from memory, so the tests never touch the network."""
+"""The tests run against the invented store of tools/demo_store.py, over real HTTP on this computer."""
 
-import json
 import sys
+import threading
 from pathlib import Path
 
 import pytest
-import requests
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
-import inventario_electromisiones as core  # noqa: E402
+import demo_store  # noqa: E402
+from demo_store import DETAILS, LABEL, NONE, Product  # noqa: E402
 
-BASE = "https://tienda.test"
+from inventario import store as store_module  # noqa: E402
+from inventario.run import Run  # noqa: E402
 
-
-def response(body, status=200, content_type="text/html; charset=utf-8"):
-    r = requests.Response()
-    r.status_code = status
-    r._content = body.encode("utf-8") if isinstance(body, str) else body
-    r.headers["Content-Type"] = content_type
-    r.encoding = "utf-8"
-    return r
+CABLES, LIGHTS, SOCKETS = 3, 4, 5
 
 
-def listing(products, pages_count):
-    return json.dumps({"products": products, "pagination": {"pages_count": pages_count}})
-
-
-class FakeStore:
-    """Maps (path, page) to a response. Tests edit `products` and `fichas` to simulate changes."""
-
-    def __init__(self):
-        self.down = False
-        self.requests = []
-        # Category 3 answers JSON over two pages; category 4 only has HTML (fallback path)
-        self.products = {
-            "3": [
-                [
-                    {
-                        "id_product": 1,
-                        "url": f"{BASE}/cables/1-cable-unipolar.html",
-                        "name": "Cable unipolar 2,5 mm",
-                        "reference": "CAB-25",
-                    },
-                    {
-                        "id_product": 2,
-                        "url": f"{BASE}/llaves/2-llave-termica.html",
-                        "name": "Llave térmica 2x16 A",
-                        "reference": "LT-216",
-                    },
-                ],
-                [
-                    {
-                        "id_product": 3,
-                        "url": f"{BASE}/lamparas/3-lampara-led.html",
-                        "name": "Lámpara LED 9 W",
-                        "reference": "",
-                    },
-                ],
-            ],
-        }
-        self.html_category = (
-            f'<a href="{BASE}/tomas/4-toma-doble.html">Toma</a><a href="https://otro.test/9-x.html">x</a>'
-        )
-        self.fichas = {
-            "/lamparas/3-lampara-led.html": (
-                '<div id="product-details" data-product=\'{"reference": "LED-9", "name": "Lámpara LED 9 W"}\'></div>'
-            ),
-            "/tomas/4-toma-doble.html": '<h1>Toma doble</h1><span itemprop="sku" content="TD-1"></span>',
-            "/extra/5-producto-solo-en-sitemap.html": "<h1>Solo en sitemap</h1><p>Referencia: SM-5</p>",
-        }
-
-    def get(self, url, params=None, headers=None, timeout=None, **kw):
-        self.requests.append(url)
-        if self.down:
-            raise requests.ConnectionError("store is down")
-        path = url.replace(BASE, "") or "/"
-        page = (params or {}).get("page", 1)
-
-        if path == "/":
-            links = "".join(f'<a href="{BASE}{p}">c</a>' for p in ("/3-materiales", "/4-tomas", "/contacto"))
-            return response(f"<html><body>{links}<a href='https://otro.test/5-ajena'>x</a></body></html>")
-        if path == "/2-inicio":
-            return response(listing([], 1), content_type="application/json")
-        if path == "/3-materiales":
-            pages = self.products["3"]
-            items = pages[page - 1] if page <= len(pages) else []
-            return response(listing(items, len(pages)), content_type="application/json")
-        if path == "/4-tomas":
-            return response(self.html_category if page == 1 else "<html></html>")
-        if path == "/1_index_sitemap.xml":
-            return response(
-                f"<sitemapindex><sitemap><loc>{BASE}/1_es_0_sitemap.xml</loc></sitemap></sitemapindex>",
-                content_type="application/xml",
-            )
-        if path == "/1_es_0_sitemap.xml":
-            return response(
-                f"<urlset><url><loc>{BASE}/extra/5-producto-solo-en-sitemap.html</loc></url></urlset>",
-                content_type="application/xml",
-            )
-        if path in self.fichas:
-            return response(self.fichas[path])
-        return response("not found", status=404)
+def small_store():
+    """Two pages of cables, a category that only answers HTML and one product that only the sitemap knows."""
+    products = [
+        *(Product(10 + n, f"Cable unipolar {n} mm²", f"CAB-{n}", (CABLES,)) for n in range(1, 41)),
+        Product(60, "Lámpara LED 9 W", "LED-9", (LIGHTS,), DETAILS),
+        Product(61, "REFLECTOR LED 50 W", "", (LIGHTS,), NONE),
+        Product(70, "Árbol de luces", "ARB-1", (SOCKETS,)),
+        Product(80, "Solo en el sitemap", "SM-5", (), LABEL),
+    ]
+    categories = {CABLES: "Cables", LIGHTS: "Iluminación", SOCKETS: "Tomas"}
+    return demo_store.Store(categories, products, html_only={SOCKETS})
 
 
 @pytest.fixture()
 def store(monkeypatch):
-    fake = FakeStore()
-    monkeypatch.setattr(core, "BASE", core.BASE)
-    monkeypatch.setattr(core, "DOMINIO", core.DOMINIO)
-    core.configurar_sitio(BASE)
-    monkeypatch.setattr(core.SESION, "get", fake.get)
-    core.ERRORES.clear()
-    return fake
+    monkeypatch.setattr(store_module, "BACKOFF", 0.01)
+    demo = small_store().start()
+    yield demo
+    demo.stop()
 
 
 class Events(list):
-    """Collects the events the engine reports (the GUI uses a queue.Queue)."""
-
-    def put(self, ev):
-        self.append(ev)
+    put = list.append
 
     def of(self, kind):
-        return [e for e in self if e[0] == kind]
+        return [e[1:] for e in self if e[0] == kind]
+
+    @property
+    def result(self):
+        assert self.of("done"), self.of("error") or self.of("cancelled")
+        return self.of("done")[0][0]
+
+
+@pytest.fixture()
+def run(store, tmp_path):
+    def start(resume=False, stop=None, url=None, workers=4):
+        events = Events()
+        Run(str(tmp_path), url or store.url, events, workers, resume, stop or threading.Event()).start()
+        return events
+
+    return start
