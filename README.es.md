@@ -176,10 +176,10 @@ La tienda y la cantidad de pedidos a la vez se cambian en **Configuración**.
 
 | Deja en la carpeta | Qué tiene |
 |---|---|
-| <img src="docs/img/icons/pdf.svg" width="24" align="top" alt="">&nbsp; `inventario_electromisiones.pdf` | Referencia y nombre, de la A a la Z |
-| <img src="docs/img/icons/sheet.svg" width="24" align="top" alt="">&nbsp; `inventario_electromisiones.csv` | Referencia, nombre y dirección, separados por `;` |
-| <img src="docs/img/icons/changes.svg" width="24" align="top" alt="">&nbsp; `cambios_inventario.csv` | Desde la segunda corrida: cada alta, baja y modificación, con lo que decía antes |
-| <img src="docs/img/icons/saved.svg" width="24" align="top" alt="">&nbsp; `inventario_anterior.json` | Contra lo que compara la próxima corrida |
+| <img src="docs/img/icons/pdf.svg" width="24" align="top" alt="">&nbsp; **PDF** | Referencia y nombre, de la A a la Z<br>`inventario_electromisiones.pdf` |
+| <img src="docs/img/icons/sheet.svg" width="24" align="top" alt="">&nbsp; **Planilla** | Referencia, nombre y dirección, separados por `;`<br>`inventario_electromisiones.csv` |
+| <img src="docs/img/icons/changes.svg" width="24" align="top" alt="">&nbsp; **Cambios** | Desde la segunda corrida: cada alta, baja y modificación, con lo que decía antes<br>`cambios_inventario.csv` |
+| <img src="docs/img/icons/saved.svg" width="24" align="top" alt="">&nbsp; **Inventario guardado** | Contra lo que compara la próxima corrida<br>`inventario_anterior.json` |
 
 ### Desde la consola
 

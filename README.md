@@ -176,10 +176,10 @@ The store and how many requests to make at a time are in **Configuración**.
 
 | It leaves in the folder | What it has |
 |---|---|
-| <img src="docs/img/icons/pdf.svg" width="24" align="top" alt="">&nbsp; `inventario_electromisiones.pdf` | Reference and name, from A to Z |
-| <img src="docs/img/icons/sheet.svg" width="24" align="top" alt="">&nbsp; `inventario_electromisiones.csv` | Reference, name and address, separated by `;` |
-| <img src="docs/img/icons/changes.svg" width="24" align="top" alt="">&nbsp; `cambios_inventario.csv` | From the second run on: each addition, removal and change, with what it said before |
-| <img src="docs/img/icons/saved.svg" width="24" align="top" alt="">&nbsp; `inventario_anterior.json` | What the next run compares against |
+| <img src="docs/img/icons/pdf.svg" width="24" align="top" alt="">&nbsp; **PDF** | Reference and name, from A to Z<br>`inventario_electromisiones.pdf` |
+| <img src="docs/img/icons/sheet.svg" width="24" align="top" alt="">&nbsp; **Spreadsheet** | Reference, name and address, separated by `;`<br>`inventario_electromisiones.csv` |
+| <img src="docs/img/icons/changes.svg" width="24" align="top" alt="">&nbsp; **Changes** | From the second run on: each addition, removal and change, with what it said before<br>`cambios_inventario.csv` |
+| <img src="docs/img/icons/saved.svg" width="24" align="top" alt="">&nbsp; **Saved inventory** | What the next run compares against<br>`inventario_anterior.json` |
 
 ### From the console
 
