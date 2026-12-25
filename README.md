@@ -140,7 +140,7 @@ Version 1.1 gave one category to each thread. In a store where one category has 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/measured-dark.svg">
-  <img src="docs/img/en/measured-light.svg" alt="Version 1.1 against version 2.0. Reading the whole store: 53.8 against 33.9 seconds. Processor time: 10.6 against 6.7 seconds. Memory at its peak: 162 against 109 MB. Opening the program: 2 against 0.6 seconds. Cancelling during a wait: 58 against 0.1 seconds." width="100%">
+  <img src="docs/img/en/measured-light.svg" alt="Version 1.1 against version 2.0. Reading the whole store: 53.8 against 33.9 seconds. Processor time: 10.6 against 6.7 seconds. Memory at its peak: 162 against 109 MB. Opening the program: 2.1 against 0.7 seconds. Cancelling during a wait: 58 against 0.1 seconds." width="100%">
 </picture>
 
 <details>
