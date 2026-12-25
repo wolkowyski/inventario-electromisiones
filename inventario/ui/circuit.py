@@ -130,7 +130,7 @@ class Circuit(tk.Canvas):
             a = x1 + (limit - x1 + px(40)) * self._phase - px(40)
             a, b = max(x1, a), min(limit, a + px(40))
             if b > a:
-                glow = "#FFF3B8" if lit > 0.02 else colors.accent
+                glow = colors.glow if lit > 0.02 else colors.accent
                 self.create_rectangle(a, y - inner, b, y + inner, fill=glow, outline="")
 
     def _cached(self, key, width, height, paint):

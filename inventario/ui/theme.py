@@ -16,13 +16,13 @@ PALETTES = {
     "claro": dict(
         ground="#E3E7E6", surface="#FFFFFF", raised="#F3F5F4", hover="#FBFCFC", line="#BCC4C2", stripe="#F5F7F6",
         ink="#17201F", muted="#53605D", selected="#FFEDA3", wire="#17201F",
-        accent="#FFCD00", accent_hover="#FFD93B", accent_down="#EDBE00", on_accent="#17201F",
+        accent="#FFCD00", accent_hover="#FFD93B", accent_down="#EDBE00", on_accent="#17201F", glow="#F29F00",
         ok="#1B7440", warn="#8A4F00", err="#B3261E", info="#1D5FA6",
     ),
     "oscuro": dict(
         ground="#1C2221", surface="#242B2A", raised="#2F3736", hover="#394241", line="#485351", stripe="#28302F",
         ink="#EDF1F0", muted="#A7B2AF", selected="#57501F", wire="#8D9996",
-        accent="#FFCD00", accent_hover="#FFDA45", accent_down="#E5B800", on_accent="#17201F",
+        accent="#FFCD00", accent_hover="#FFDA45", accent_down="#E5B800", on_accent="#17201F", glow="#FFF3B8",
         ok="#74D096", warn="#F2B75F", err="#FF9086", info="#8ABDF2",
     ),
 }  # fmt: skip

@@ -90,6 +90,12 @@ def _fit(pdf, text, width):
     return text + "..."
 
 
+def _range(first, last):
+    """From which article to which: the letters that are needed to tell them apart."""
+    letters = min(24, max(4, len(os.path.commonprefix([first, last])) + 3))
+    return f"{first[:letters].strip()} - {last[:letters].strip()}"
+
+
 def write_pdf(products, path, on_page=lambda page, pages: None):
     """A table from A to Z. Each page says which articles it goes from and to, like a dictionary."""
     from fpdf import FPDF  # it takes longer to load than the rest of the program together
@@ -106,10 +112,10 @@ def write_pdf(products, path, on_page=lambda page, pages: None):
     for page, rows in enumerate(chunks, 1):
         pdf.add_page()
         pdf.set_font("Helvetica", "B", 11)
-        pdf.cell(130, 7, "Inventario Electro Misiones")
+        pdf.cell(60, 7, "Inventario Electro Misiones")
         if rows:
-            first, last = (to_latin1(p["nombre"])[:4].strip().upper() for p in (rows[0], rows[-1]))
-            pdf.cell(60, 7, f"{first} - {last}", align="R")
+            pdf.set_font_size(9)
+            pdf.cell(130, 7, _range(*(to_latin1(p["nombre"]) for p in (rows[0], rows[-1]))), align="R")
         pdf.ln(7)
         pdf.set_font("Helvetica", "B", 7.5)
         pdf.set_fill_color(255, 205, 0)

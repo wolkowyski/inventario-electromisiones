@@ -425,7 +425,7 @@ class App(tk.Tk):
         if errors:
             text += f"\n{plural(errors, 'página no respondió', 'páginas no respondieron')}"
         self._say(plural(products, "artículo", "artículos"), text)
-        self.products.add_on_top([((p["codigo"] or "…", p["nombre"] or "…"), p["url"], None) for p in new])
+        self.products.add_on_top([((p["codigo"] or "…", p["nombre"]), p["url"], None) for p in new])
 
     def _on_done(self, r):
         self._finish(True)
