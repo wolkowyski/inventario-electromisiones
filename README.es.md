@@ -140,7 +140,7 @@ La versión 1.1 le daba una categoría a cada hilo. En una tienda donde una cate
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/es/measured-dark.svg">
-  <img src="docs/img/es/measured-light.svg" alt="La versión 1.1 contra la 2.0. Leer la tienda entera: 53,8 contra 33,9 segundos. Tiempo de procesador: 10,6 contra 6,7 segundos. Memoria máxima: 162 contra 109 MB. Abrir el programa: 2 contra 0,6 segundos. Cancelar durante una espera: 58 contra 0,1 segundos." width="100%">
+  <img src="docs/img/es/measured-light.svg" alt="La versión 1.1 contra la 2.0. Leer la tienda entera: 53,8 contra 33,9 segundos. Tiempo de procesador: 10,6 contra 6,7 segundos. Memoria máxima: 162 contra 109 MB. Abrir el programa: 2,1 contra 0,7 segundos. Cancelar durante una espera: 58 contra 0,1 segundos." width="100%">
 </picture>
 
 <details>
@@ -236,7 +236,7 @@ python -m pytest
 ruff check . && ruff format --check .
 ```
 
-Las 59 pruebas levantan la tienda inventada y le hablan por HTTP de verdad: reintentos, límites, cortes, corridas retomadas, archivos de la versión 1.1 y la ventana misma. Corren en Windows y en Linux, con Python 3.11 y 3.14. GitHub Actions compila el `.exe` en cada pull request, lo abre y hace un inventario entero con él.
+Las 60 pruebas levantan la tienda inventada y le hablan por HTTP de verdad: reintentos, límites, cortes, corridas retomadas, archivos de la versión 1.1 y la ventana misma. Corren en Windows y en Linux, con Python 3.11 y 3.14. GitHub Actions compila el `.exe` en cada pull request, lo abre y hace un inventario entero con él.
 
 ```text
 inventario/

@@ -76,12 +76,11 @@ def test_closing_in_the_middle_keeps_what_was_read(window, store, monkeypatch):
     wait(window, lambda: "más despacio" in window.log.get("1.0", "end"))
     window.close()
     assert closed == [0]
-    window._load_folder()
+    wait(window, lambda: not window.running)
     assert window.b_main.cget("text") == "Retomar"
     assert catalog.Progress.load(window.folder, store.url).products
 
     store.fault = None
-    window.thread = None
     window.b_main.invoke()
     wait(window, lambda: not window.running)
     assert window.heading.cget("text") == "44 artículos"

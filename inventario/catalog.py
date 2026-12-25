@@ -35,7 +35,13 @@ def save(data, path):
     aside = path + ".tmp"
     with open(aside, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)
-    os.replace(aside, path)
+    for tries_left in range(20, -1, -1):
+        try:
+            return os.replace(aside, path)
+        except PermissionError:  # in Windows, an antivirus or OneDrive may be reading it for a moment
+            if not tries_left:
+                raise
+            time.sleep(0.1)
 
 
 def of_store(products, url):
