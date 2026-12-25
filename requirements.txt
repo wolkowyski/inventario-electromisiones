@@ -1,5 +1,6 @@
-# Versiones exactas, probadas juntas. Dependabot propone actualizaciones cada semana.
+# Exact versions, tested together. Dependabot proposes updates every week.
 requests==2.34.2
 beautifulsoup4==4.15.0
 lxml==6.2.1
 fpdf2==2.9.0
+pillow==13.0.0
