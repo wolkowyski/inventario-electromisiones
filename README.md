@@ -70,10 +70,10 @@ You choose a folder and press one button. It goes through the menu of the store,
 
 | It leaves in the folder | What it has |
 |---|---|
-| `inventario_electromisiones.pdf` | Reference and name of each article, from A to Z |
-| `inventario_electromisiones.csv` | Reference, name and address, for Excel |
-| `cambios_inventario.csv` | From the second time on: each addition, removal and change |
-| `inventario_anterior.json` | What the next run compares against |
+| **PDF** | Reference and name of each article, from A to Z<br>`inventario_electromisiones.pdf` |
+| **Spreadsheet** | Reference, name and address, for Excel<br>`inventario_electromisiones.csv` |
+| **Changes** | From the second time on: each addition, removal and change<br>`cambios_inventario.csv` |
+| **Saved inventory** | What the next run compares against<br>`inventario_anterior.json` |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/install-dark.svg"><img src="docs/img/icons/install-light.svg" alt="" width="26" align="absmiddle"></picture> Installation
 

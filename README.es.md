@@ -70,10 +70,10 @@ Elegís una carpeta y apretás un botón. Recorre el menú de la tienda, cada p�
 
 | Deja en la carpeta | Qué tiene |
 |---|---|
-| `inventario_electromisiones.pdf` | Referencia y nombre de cada artículo, de la A a la Z |
-| `inventario_electromisiones.csv` | Referencia, nombre y dirección, para Excel |
-| `cambios_inventario.csv` | Desde la segunda vez: cada alta, baja y modificación |
-| `inventario_anterior.json` | Contra lo que compara la próxima corrida |
+| **PDF** | Referencia y nombre de cada artículo, de la A a la Z<br>`inventario_electromisiones.pdf` |
+| **Planilla** | Referencia, nombre y dirección, para Excel<br>`inventario_electromisiones.csv` |
+| **Cambios** | Desde la segunda vez: cada alta, baja y modificación<br>`cambios_inventario.csv` |
+| **Inventario guardado** | Contra lo que compara la próxima corrida<br>`inventario_anterior.json` |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/install-dark.svg"><img src="docs/img/icons/install-light.svg" alt="" width="26" align="absmiddle"></picture> Instalación
 
