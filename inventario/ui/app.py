@@ -380,7 +380,7 @@ class App(tk.Tk):
         note = f"{number(missing)} sin referencia" if missing else "Todos con referencia"
         self.meters.products.count(len(products), note if products else "Todavía ninguno")
         if finished and seconds:
-            self.meters.speed.text(per_second(len(products) / seconds), "Artículos por segundo, en promedio")
+            self.meters.speed.text(per_second(len(products) / seconds), "Artículos por segundo")
         else:
             self.meters.speed.text(NOTHING, "Páginas por segundo")
         ended = f"{'Terminó' if finished else 'Se cortó'} a las {time.strftime('%H:%M')}" if seconds else "Sin empezar"

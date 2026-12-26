@@ -129,7 +129,7 @@ def test_the_speed_goes_down_in_a_pause():
     assert speed.at(110.0) == 0
 
 
-@pytest.mark.parametrize("size", [(920, 560), (1140, 810)])
+@pytest.mark.parametrize("size", [(920, 560), (920, 810), (1140, 810)])
 def test_nothing_is_cut(window, store, size):
     """In the smallest window and in the usual one, with the most that each part has to say."""
     store.fault = lambda path, page: (403, {}) if page == 2 else None
@@ -138,7 +138,9 @@ def test_nothing_is_cut(window, store, size):
     wait(window, lambda: not window.running)
     window._say("Quedó una lectura sin terminar", "La tienda dejó de responder. " * 4)
     window._buttons("Retomar", window.start, "Empezar de cero", window.start)
-    window.update()
+    window._read_meters([{"codigo": "", "nombre": "x"}] * 12345, 0, 9999, finished=True)
+    window.meters.time.text("166:39", "A esta etapa le falta 12:34")
+    wait(window, lambda: marks(window)[0] == "12.345")
 
     def visible(widget):
         for child in widget.winfo_children():

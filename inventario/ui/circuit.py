@@ -38,11 +38,7 @@ class Circuit(tk.Canvas):
         self._phase = 0.0  # where the bright stretch goes, from 0 to 1
         self.reset()
         self.bind("<Configure>", lambda e: self.draw())
-        self.bind("<<ThemeChanged>>", lambda e: self._repaint())
-
-    def _repaint(self):
-        self._images.clear()
-        self.draw()
+        self.bind("<<ThemeChanged>>", lambda e: self.draw())
 
     def fit(self, small):
         self.configure(height=px(108 if small else 118))
@@ -208,6 +204,7 @@ class Circuit(tk.Canvas):
                 self.create_rectangle(a, y - inner, b, y + inner, fill=glow, outline="")
 
     def _cached(self, key, width, height, paint):
+        key = colors.surface, *key  # each theme has its own
         if key not in self._images:
             image = Image.new("RGBA", (px(width) * SMOOTH, px(height) * SMOOTH))
             paint(ImageDraw.Draw(image), image.width / width)
