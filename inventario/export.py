@@ -12,9 +12,18 @@ PDF_FILE = "inventario_electromisiones.pdf"
 CSV_FILE = "inventario_electromisiones.csv"
 CHANGES_FILE = "cambios_inventario.csv"
 NO_CODE = "S/REF"
+NAME = "Inventario Electro Misiones"
 
 ROWS_PER_PAGE = 53
 CHANGES_HEADER = ["cambio", "referencia", "nombre", "referencia_anterior", "nombre_anterior", "url"]
+
+
+def number(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def plural(n, one, many):
+    return f"{number(n)} {one if n == 1 else many}"
 
 
 def open_elsewhere(folder):
@@ -90,37 +99,50 @@ def _fit(pdf, text, width):
     return text + "..."
 
 
-def _range(first, last):
+# What each page says. The window shows these same sheets before anybody opens the PDF
+
+
+def sheets(products):
+    return [products[i : i + ROWS_PER_PAGE] for i in range(0, len(products), ROWS_PER_PAGE)] or [[]]
+
+
+def title(count):
+    return f"{NAME} - {plural(count, 'artículo', 'artículos')}"
+
+
+def first_to_last(names):
     """From which article to which: the letters that are needed to tell them apart."""
+    if not names:
+        return ""
+    first, last = names[0], names[-1]
     letters = min(24, max(4, len(os.path.commonprefix([first, last])) + 3))
     return f"{first[:letters].strip()} - {last[:letters].strip()}"
 
 
-def write_pdf(products, path, on_page=lambda page, pages: None):
+def write_pdf(products, path, on_page=lambda page, pages, rows: None):
     """A table from A to Z. Each page says which articles it goes from and to, like a dictionary."""
     from fpdf import FPDF  # it takes longer to load than the rest of the program together
 
     pdf = FPDF()
     pdf.set_margins(10, 9)
     pdf.set_auto_page_break(False)
-    pdf.set_title("Inventario Electro Misiones")
-    pdf.set_draw_color(205)
+    pdf.set_title(NAME)
+    pdf.set_draw_color(140)
     pdf.set_line_width(0.15)
-    chunks = [products[i : i + ROWS_PER_PAGE] for i in range(0, len(products), ROWS_PER_PAGE)] or [[]]
+    pages = sheets(products)
     today, letters = time.strftime("%d/%m/%Y"), set()
 
-    for page, rows in enumerate(chunks, 1):
+    for page, rows in enumerate(pages, 1):
         pdf.add_page()
         pdf.set_font("Helvetica", "B", 11)
-        pdf.cell(60, 7, "Inventario Electro Misiones")
-        if rows:
-            pdf.set_font_size(9)
-            pdf.cell(130, 7, _range(*(to_latin1(p["nombre"]) for p in (rows[0], rows[-1]))), align="R")
+        pdf.cell(110, 7, title(len(products)))
+        pdf.set_font_size(9)
+        pdf.cell(80, 7, first_to_last([to_latin1(p["nombre"]) for p in rows]), align="R")
         pdf.ln(7)
         pdf.set_font("Helvetica", "B", 7.5)
         pdf.set_fill_color(255, 205, 0)
-        pdf.cell(27, 5.5, " Referencia", fill=True)
-        pdf.cell(163, 5.5, "Artículo", fill=True, new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(27, 5.5, " Referencia", border=1, fill=True)
+        pdf.cell(163, 5.5, " Nombre del artículo", border=1, fill=True, new_x="LMARGIN", new_y="NEXT")
 
         pdf.set_font("Helvetica", "", 7.5)
         for p in rows:
@@ -128,14 +150,15 @@ def write_pdf(products, path, on_page=lambda page, pages: None):
             if (letter := name[:1].upper()).isalpha() and letter not in letters:
                 letters.add(letter)
                 pdf.start_section(letter)  # index in the side panel of the PDF reader
-            pdf.cell(27, 4.95, " " + _fit(pdf, to_latin1(p["codigo"] or NO_CODE), 25), border="B")
-            pdf.cell(163, 4.95, _fit(pdf, name, 161), border="B", link=p["url"], new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(27, 4.95, " " + _fit(pdf, to_latin1(p["codigo"] or NO_CODE), 25), border=1)
+            pdf.cell(163, 4.95, " " + _fit(pdf, name, 160), border=1, link=p["url"], new_x="LMARGIN", new_y="NEXT")
 
         pdf.set_y(-10)
         pdf.set_font("Helvetica", "", 7)
-        pdf.cell(130, 5, f"{len(products)} artículos al {today}. En pantalla, Ctrl + F busca por nombre o referencia.")
-        pdf.cell(60, 5, f"{page} de {len(chunks)}", align="R")
-        on_page(page, len(chunks))
+        count = plural(len(products), "artículo", "artículos")
+        pdf.cell(130, 5, f"{count} al {today}. En pantalla, Ctrl + F busca por nombre o referencia.")
+        pdf.cell(60, 5, f"Página {page} de {len(pages)}", align="R")
+        on_page(page, len(pages), rows)
 
     pdf.output(path)
-    return len(chunks)
+    return len(pages)

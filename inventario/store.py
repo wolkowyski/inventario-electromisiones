@@ -4,9 +4,6 @@ import threading
 import time
 from urllib.parse import urlparse
 
-import requests
-from requests.adapters import HTTPAdapter
-
 from inventario import parsing
 
 DEFAULT_URL = "https://www.electromisiones.com.ar"
@@ -49,12 +46,17 @@ def normalize_url(url):
 
 class Store:
     def __init__(self, url=DEFAULT_URL, workers=8, stop=None, on_pause=None):
+        # Loaded when it is needed, like the other big libraries: without them the window opens sooner
+        import requests
+        from requests.adapters import HTTPAdapter
+
         self.url = url
         self.stop = stop or threading.Event()
         self.on_pause = on_pause or (lambda seconds: None)
         self.errors = []  # one line for each page that could not be read
         self._failures = 0  # in a row
         self._resume_at = 0.0
+        self._no_answer = requests.RequestException
         self.session = requests.Session()
         self.session.headers.update(HEADERS)
         adapter = HTTPAdapter(pool_connections=workers, pool_maxsize=workers)
@@ -70,7 +72,7 @@ class Store:
             pause = BACKOFF * 2 ** (attempt - 1)
             try:
                 r = self.session.get(url, timeout=TIMEOUT, **kwargs)
-            except requests.RequestException as e:
+            except self._no_answer as e:
                 problem, attempts = type(e).__name__, 4
             else:
                 if r.status_code < 500 and r.status_code not in (403, 429):

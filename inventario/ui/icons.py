@@ -16,6 +16,10 @@ ICONS = {
     "moon": [[(14, 3.5), (10.5, 6), (9, 9.5), (9.6, 13.4), (12, 16.4), (15.5, 17.8), (19.5, 17.2), (16.5, 20), (12.5, 21),
         (8, 19.8), (4.8, 16.6), (3.6, 12.2), (4.8, 7.8), (8, 4.6), (11, 3.6), (14, 3.5)]],
     "search": [(10.5, 10.5, 6), [(15, 15), (20.5, 20.5)]],
+    "products": [[(12, 3), (20, 7.4), (20, 16.6), (12, 21), (4, 16.6), (4, 7.4), (12, 3)], [(4, 7.4), (12, 11.8), (20, 7.4)], [(12, 11.8), (12, 21)]],
+    "speed": [[(5.6, 18.4), (3.6, 15.2), (3, 12), (3.7, 8.6), (5.6, 5.6), (8.6, 3.7), (12, 3), (15.4, 3.7), (18.4, 5.6), (20.3, 8.6), (21, 12), (20.4, 15.2), (18.4, 18.4)], [(12, 13.5), (16, 8.5)], (12, 13.5, 0.6)],
+    "clock": [(12, 12, 8.2), [(12, 7.2), (12, 12), (15.4, 14)]],
+    "errors": [[(12, 3.5), (21, 19.5), (3, 19.5), (12, 3.5)], [(12, 9.5), (12, 14)], (12, 16.7, 0.2)],
     "up": [[(6, 15), (12, 9), (18, 15)]],
     "down": [[(6, 9), (12, 15), (18, 9)]],
     "alta": [[(12, 5), (12, 19)], [(5, 12), (19, 12)]],
@@ -65,15 +69,24 @@ def logo(size, plate="#FFCD00", ink="#17201F"):
     return _reduce(image)
 
 
-def plate(width, height, radius, fill, border=None, thickness=1, bottom=True):
-    """Background of a control. ttk stretches its center and leaves the corners as they are."""
+def dot(size, color):
+    image, draw = _canvas(size, size)
+    draw.ellipse((0, 0, image.width - 1, image.height - 1), fill=color)
+    return ImageTk.PhotoImage(_reduce(image))
+
+
+def plate(width, height, radius, fill, border=None, thickness=1, bottom=True, shade=None):
+    """Background of a control. ttk stretches its center and leaves the corners as they are. `shade` is the color of
+    a line below, which lifts it from the background."""
     image, draw = _canvas(width, height)
+    right, end, t = image.width - 1, image.height - 1, thickness * SMOOTH
+    if shade:
+        draw.rounded_rectangle((0, 0, right, end), radius * SMOOTH, shade)
+        end -= 2 * t
     if fill:
         corners = (True, True, bottom, bottom)
-        box = (0, 0, image.width - 1, image.height - 1)
-        draw.rounded_rectangle(box, radius * SMOOTH, border or fill, corners=corners)
+        draw.rounded_rectangle((0, 0, right, end), radius * SMOOTH, border or fill, corners=corners)
         if border:
-            t = thickness * SMOOTH
-            inside = (t, t, image.width - 1 - t, image.height - 1 - t)
+            inside = (t, t, right - t, end - t)
             draw.rounded_rectangle(inside, max(0, radius - thickness) * SMOOTH, fill, corners=corners)
     return ImageTk.PhotoImage(_reduce(image))

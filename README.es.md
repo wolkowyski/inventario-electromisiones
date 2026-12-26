@@ -42,7 +42,7 @@ Lee todos los artículos de una tienda PrestaShop y deja un PDF de la A a la Z y
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/run-phone-dark.webp">
   <source media="(max-width: 600px)" srcset="docs/img/run-phone-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/run-dark.webp">
-  <img src="docs/img/run-light.webp" alt="Una corrida entera: cada llave se cierra cuando empieza su etapa, los artículos llenan la tabla y al final se prende la lámpara" width="100%">
+  <img src="docs/img/run-light.webp" alt="Una corrida entera: los números suben, cada llave se cierra cuando empieza su etapa, el PDF y la tabla se van llenando y al final se prende la lámpara" width="100%">
 </picture>
 
 <sub>Una tienda con 4.200 artículos, de principio a fin.</sub>
@@ -67,6 +67,8 @@ Lo hice para un cliente real: [Electro Misiones](https://www.electromisiones.com
 </picture>
 
 Elegís una carpeta y apretás un botón. Recorre el menú de la tienda, cada página de cada categoría y el mapa del sitio, así que también encuentra los artículos que ningún menú muestra. El esquema de la ventana es el de un tablero eléctrico: cada etapa es una llave, y la lámpara se prende cuando el inventario está listo.
+
+Arriba del esquema, cuatro instrumentos dicen cuántos artículos van, cuántas páginas lee por segundo, hace cuánto empezó y si alguna página falló. Abajo, una barra se llena con la corrida entera.
 
 | Deja en la carpeta | Qué tiene |
 |---|---|
@@ -136,10 +138,12 @@ Buscá por cualquier parte del nombre o de la referencia. No importan las tildes
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/img/pdf-phone.webp">
-  <img src="docs/img/pdf.webp" alt="Dos páginas del PDF, con la referencia y el nombre de cada artículo" width="100%">
+  <img src="docs/img/pdf.webp" alt="Dos páginas del PDF, una grilla con la referencia y el nombre de cada artículo, y la cantidad en el título" width="100%">
 </picture>
 
 El PDF está hecho para el papel. Cada página dice en su esquina con qué artículo empieza y con cuál termina, como un diccionario, así encontrás la página sin leerla. En pantalla, el panel lateral tiene un índice por letra y cada nombre abre el artículo en la tienda.
+
+No hace falta abrirlo para saber cómo sale. La pestaña **Vista previa del PDF** lo muestra mientras se lee la tienda, fila por fila; después, cada página que se escribe; y al final, entero, para recorrerlo o buscar en él.
 
 ### ¿Y si la tienda falla a la mitad?
 
@@ -169,7 +173,7 @@ Leer cientos de páginas de una tienda ajena quiere decir que alguna va a fallar
 
 ### Y además
 
-<table><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/folder-dark.svg"><img src="docs/img/icons/folder-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>Se&nbsp;acuerda</b></td><td>Abre con el último inventario de la carpeta, así buscás sin volver a leer la tienda.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/activity-dark.svg"><img src="docs/img/icons/activity-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>Solo</b></td><td>El mismo programa funciona sin ventana, para un inventario todos los lunes.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/themes-dark.svg"><img src="docs/img/icons/themes-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>Claro&nbsp;u&nbsp;oscuro</b></td><td>Como esté tu sistema, o el que elijas. Todo se puede hacer con el teclado.</td></tr></table>
+<table><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/folder-dark.svg"><img src="docs/img/icons/folder-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>Se&nbsp;acuerda</b></td><td>Abre con el último inventario de la carpeta, así buscás sin volver a leer la tienda.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/activity-dark.svg"><img src="docs/img/icons/activity-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>Solo</b></td><td>El mismo programa funciona sin ventana, para un inventario todos los lunes.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/themes-dark.svg"><img src="docs/img/icons/themes-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>Claro&nbsp;u&nbsp;oscuro</b></td><td>Como esté tu sistema, o el que elijas, también mientras lee. Todo se puede hacer con el teclado.</td></tr></table>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/terminal-dark.svg"><img src="docs/img/icons/terminal-light.svg" alt="" width="26" align="absmiddle"></picture> Línea de comandos
 
@@ -316,7 +320,7 @@ inventario/
   run.py        una corrida entera, etapa por etapa
   system.py     lo que Windows y Linux hacen a su manera
   cli.py        la consola
-  ui/           la ventana: colores, íconos, esquema, tabla y configuración
+  ui/           la ventana: colores, íconos, esquema, instrumentos, tabla, vista previa y configuración
 tests/          contra la tienda inventada
 tools/          la tienda inventada, y lo que arma la descarga
 ```

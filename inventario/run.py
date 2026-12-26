@@ -5,7 +5,7 @@ with a put() method:
 
     ("stage", index)                          one of STAGES starts
     ("stage_done", index, text)               and this is what it got
-    ("progress", done, total, products, errors, new products)
+    ("progress", done, total, products, errors, new products)      in the last stage, the ones of the page of the PDF
     ("log", level, text)                      level: info, ok, warn or err
     ("done", Result)  ("cancelled", products saved)  ("error", text)      how it ended
 """
@@ -18,9 +18,11 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 from inventario import catalog, export, parsing
+from inventario.export import number, plural
 from inventario.store import Cancelled, Store, StoreDown
 
 STAGES = ("Categorías", "Listados", "Fichas", "Archivos")
+TAKES = (0.03, 0.75, 0.14, 0.08)  # which part of a run each stage usually is
 MAX_PAGES = 150  # only for listings that do not say how many pages they have
 SAVE_EVERY = 5  # seconds
 
@@ -34,14 +36,6 @@ class Result:
     errors: list
     folder: str
     seconds: float
-
-
-def number(n):
-    return f"{n:,}".replace(",", ".")
-
-
-def plural(n, one, many):
-    return f"{number(n)} {one if n == 1 else many}"
 
 
 class Problem(Exception):
@@ -86,6 +80,7 @@ class Run:
         self.products = self.progress.products
         self._new = [p for p in self.products.values() if p["nombre"]]  # what was not told yet
         self._told = 0.0  # when it last told something
+        self._at = None  # how far the stage has got
 
     def start(self):
         """Whatever happens, it ends with a "done", "cancelled" or "error" event."""
@@ -124,7 +119,7 @@ class Run:
     # ── stages ──
 
     def _read_categories(self):
-        self.events.put(("stage", 0))
+        self._start_stage(0)
         categories = self._wait_for(self.store.categories) or {}
         if len(categories) <= 1:
             raise Problem("No pude leer el menú de la tienda. Revisá la conexión y la dirección en Configuración.")
@@ -132,7 +127,7 @@ class Run:
         return categories
 
     def _read_listings(self, categories):
-        self.events.put(("stage", 1))
+        self._start_stage(1)
         read = self.progress.pages
         todo = []
         for url in categories.values():
@@ -166,7 +161,7 @@ class Run:
         self.events.put(("stage_done", 1, f"{number(len(self.products))} artículos"))
 
     def _read_sitemap(self):
-        self.events.put(("stage", 2))
+        self._start_stage(2)
         known = len(self.products)
         self._add({pid: parsing.product(url) for pid, url in self._wait_for(self.store.sitemap).items()})
         if extra := len(self.products) - known:
@@ -204,14 +199,15 @@ class Run:
         )
 
     def _write_files(self, complete, started):
-        self.events.put(("stage", 3))
+        self._start_stage(3)
         for p in self.products.values():
             p["nombre"] = p["nombre"] or parsing.name_from_url(p["url"])
         products = sorted(self.products.values(), key=lambda p: catalog.fold(p["nombre"]))
 
-        def on_page(page, pages):
+        def on_page(page, pages, rows):
             if self.stop.is_set():
                 raise Cancelled
+            self._new = rows
             self._tell(page, pages)
 
         pages = export.write_pdf(products, os.path.join(self.folder, export.PDF_FILE), on_page)
@@ -257,7 +253,14 @@ class Run:
         if blocked := export.open_elsewhere(self.folder):
             raise Problem(f"Cerrá {' y '.join(blocked)}: está abierto en otro programa y no lo puedo reemplazar.")
 
+    def _start_stage(self, index):
+        self._at = None
+        self.events.put(("stage", index))
+
     def _keep_what_was_read(self):
+        if self._at:  # the last pages and errors, which may be waiting for their turn
+            self._told = 0.0
+            self._tell(*self._at)
         if self.products:  # with nothing read, what an earlier run left is still worth more
             self.progress.save()
 
@@ -268,7 +271,7 @@ class Run:
 
     def _tell(self, count, total):
         """At most ten times a second: the window could not draw more."""
-        now = time.monotonic()
+        now, self._at = time.monotonic(), (count, total)
         if now - self._told > 0.1 or count == total:
             self.events.put(("progress", count, total, len(self.products), len(self.store.errors), self._new))
             self._new, self._told = [], now
