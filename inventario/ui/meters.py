@@ -17,7 +17,7 @@ NOTHING = "—"
 
 
 def per_second(rate):
-    return f"{rate:.1f}/s".replace(".", ",")
+    return f"{number(round(rate))}/s" if rate >= 100 else f"{rate:.1f}/s".replace(".", ",")
 
 
 class Speed:
