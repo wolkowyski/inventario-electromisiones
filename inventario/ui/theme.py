@@ -17,13 +17,13 @@ PALETTES = {
         ground="#E3E7E6", surface="#FFFFFF", raised="#F3F5F4", hover="#FBFCFC", line="#BCC4C2", stripe="#F5F7F6",
         ink="#17201F", muted="#53605D", selected="#FFEDA3", wire="#17201F",
         accent="#FFCD00", accent_hover="#FFD93B", accent_down="#EDBE00", on_accent="#17201F", glow="#F29F00",
-        ok="#1B7440", warn="#8A4F00", err="#B3261E", info="#1D5FA6",
+        ok="#1B7440", warn="#8A4F00", err="#B3261E", info="#1D5FA6", shade="#AEB8B5", desk="#C9D0CE",
     ),
     "oscuro": dict(
         ground="#1C2221", surface="#242B2A", raised="#2F3736", hover="#394241", line="#485351", stripe="#28302F",
         ink="#EDF1F0", muted="#A7B2AF", selected="#57501F", wire="#8D9996",
         accent="#FFCD00", accent_hover="#FFDA45", accent_down="#E5B800", on_accent="#17201F", glow="#FFF3B8",
-        ok="#74D096", warn="#F2B75F", err="#FF9086", info="#8ABDF2",
+        ok="#74D096", warn="#F2B75F", err="#FF9086", info="#8ABDF2", shade="#111615", desk="#161B1A",
     ),
 }  # fmt: skip
 
@@ -64,6 +64,12 @@ def setup(root):
         "small": {"family": family, "size": 9},
         "strong": {**bold, "size": 10},
         "title": {**bold, "size": 15},
+        "name": {**bold, "size": 17},
+        "plate": {**bold, "size": 8},
+        "number": {**bold, "size": 21},
+        "number_small": {**bold, "size": 15},
+        "paper": {"family": family, "size": 8},
+        "paper_strong": {**bold, "size": 8},
     }.items():
         setattr(fonts, name, tkfont.Font(root, name=f"app_{name}", exists=False, **spec))
 
@@ -96,7 +102,7 @@ def _build(style, name):
         )
 
     _texts(style, colors)
-    for build in (_buttons, _fields, _tabs, _tables):
+    for build in (_cards, _buttons, _fields, _tabs, _tables):
         build(style, element, colors, {"border": colors.ink, "thickness": px(2)})
 
 
@@ -107,11 +113,29 @@ def _texts(style, c):
     style.configure("Small.TLabel", foreground=c.muted, font=fonts.small)
     style.configure("Strong.TLabel", font=fonts.strong)
     style.configure("Title.TLabel", font=fonts.title)
+    style.configure("Name.TLabel", font=fonts.name)
+    style.configure("Section.TLabel", foreground=c.muted, font=fonts.plate)
     style.configure("Surface.TLabel", background=c.surface, foreground=c.muted)
     style.configure("Surface.TFrame", background=c.surface)
     for state in ("ok", "warn", "err"):
         style.configure(f"{state}.TLabel", foreground=getattr(c, state))
     style.configure("Line.TFrame", background=c.line)
+
+
+def _cards(style, element, c, ring):
+    """The instruments of the panel: they sit on it instead of being painted on it."""
+    look = {"fill": c.surface, "border": c.line, "shade": c.shade}
+    # A large center: Tk repeats it to fill the card, and with a small one it would copy thousands of pieces
+    element("Card.bg", [("", look)], width=280, height=64, radius=8, border=px(12))
+    style.layout("Card.TFrame", [("Card.bg", {"sticky": "nsew"})])
+    for name, font, color in (
+        ("Card", fonts.small, c.muted),
+        ("Plate", fonts.plate, c.muted),
+        ("Number", fonts.number, c.ink),
+        ("Good.Number", fonts.number, c.ok),
+        ("Bad.Number", fonts.number, c.err),
+    ):
+        style.configure(f"{name}.TLabel", background=c.surface, foreground=color, font=font)
 
 
 def _buttons(style, element, c, ring):
@@ -146,7 +170,21 @@ def _buttons(style, element, c, ring):
         ],
     )
 
+    element(
+        "Choice.bg",
+        [
+            ("", {"fill": c.raised, "border": c.line}),
+            ("selected focus", {"fill": c.accent, **ring}),
+            ("selected", {"fill": c.accent}),
+            ("focus", {"fill": c.hover, **ring}),
+            ("active", {"fill": c.hover, "border": c.muted}),
+        ],
+    )
+
     label = [("Button.padding", {"sticky": "nsew", "children": [("Button.label", {"sticky": "nsew"})]})]
+    style.layout("Choice.TRadiobutton", [("Choice.bg", {"sticky": "nsew", "children": label})])
+    style.configure("Choice.TRadiobutton", padding=(px(16), px(7)), anchor="center", font=fonts.strong)
+    style.map("Choice.TRadiobutton", foreground=[("selected", c.on_accent)])
     for kind in ("Primary", "Secondary", "Quiet"):
         style.layout(f"{kind}.TButton", [(f"{kind}.bg", {"sticky": "nsew", "children": label})])
         style.configure(f"{kind}.TButton", padding=(px(14), px(8)), anchor="center", font=fonts.strong)
@@ -158,12 +196,16 @@ def _buttons(style, element, c, ring):
 def _fields(style, element, c, ring):
     element(
         "Field.bg",
-        [("", {"fill": c.surface, "border": c.line}), ("focus", {"fill": c.surface, **ring})],
+        [
+            ("", {"fill": c.surface, "border": c.line}),
+            ("disabled", {"fill": c.ground, "border": c.line}),
+            ("focus", {"fill": c.surface, **ring}),
+        ],
     )
     field = [("Entry.padding", {"sticky": "nsew", "children": [("Entry.textarea", {"sticky": "nsew"})]})]
     style.layout("TEntry", [("Field.bg", {"sticky": "nsew", "children": field})])
     style.configure("TEntry", padding=(px(9), px(7)), insertcolor=c.ink, selectbackground=c.accent)
-    style.map("TEntry", selectforeground=[("", c.on_accent)])
+    style.map("TEntry", selectforeground=[("", c.on_accent)], foreground=[("disabled", c.muted)])
 
 
 def _tabs(style, element, c, ring):
