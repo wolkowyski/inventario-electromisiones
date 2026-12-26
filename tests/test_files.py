@@ -3,7 +3,9 @@
 import csv
 import json
 import os
+import re
 import threading
+import zlib
 
 import pytest
 
@@ -60,9 +62,12 @@ def test_pdf_has_every_page_and_the_symbols_of_the_trade(tmp_path):
     products = [item(n, f"Capacitor {n} μF – 1/4 W “film”", f"R-{n}") for n in range(120)] + [item(9, "x" * 400, "")]
     calls = []
     pages = export.write_pdf(products, tmp_path / "i.pdf", lambda *a: calls.append(a))
-    assert calls == [(1, 3), (2, 3), (3, 3)]
+    assert calls == [(n, 3, rows) for n, rows in enumerate(export.sheets(products), 1)]
     assert pages == 3
-    assert (tmp_path / "i.pdf").read_bytes().startswith(b"%PDF")
+    content = (tmp_path / "i.pdf").read_bytes()
+    assert content.startswith(b"%PDF")
+    first = zlib.decompress(re.search(rb"stream\n(.+?)\nendstream", content, re.DOTALL)[1])
+    assert "Inventario Electro Misiones - 121 artículos".encode("latin-1") in first
     assert export.to_latin1("10 μF ≥ 5 Ω, e\u0301") == "10 µF >= 5 Ohm, é"
 
 
