@@ -5,8 +5,6 @@ import re
 from html import unescape
 from urllib.parse import urljoin, urlparse
 
-from bs4 import BeautifulSoup, SoupStrainer
-
 CATEGORY_PATH = re.compile(r"^/(\d+)-[\w\-]+$")
 PRODUCT_PATH = re.compile(r"/(\d+)-[^/]+\.html$")
 LOC = re.compile(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)")
@@ -39,6 +37,8 @@ def product(url, name="", code=""):
 
 def links(html, base):
     """Addresses of the store that the page links to."""
+    from bs4 import BeautifulSoup, SoupStrainer
+
     soup = BeautifulSoup(html, "lxml", parse_only=SoupStrainer("a", href=True))
     urls = (clean_url(a["href"], base) for a in soup.find_all("a"))
     return [u for u in urls if host_of(u) == host_of(base)]
@@ -82,6 +82,8 @@ def product_page(html):
         name, code = _from_details(unescape(m.group(1)))
         if name and code:
             return {"nombre": name, "codigo": code}
+
+    from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(html, "lxml")
     details = soup.select_one("#product-details[data-product]") or soup.select_one("[data-product]")
