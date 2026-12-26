@@ -1,0 +1,13 @@
+INVENTARIO ELECTRO MISIONES
+
+Abrí "inventario-electromisiones" con doble clic, o desde una terminal:
+
+    ./inventario-electromisiones
+
+La carpeta _internal tiene que quedar al lado: el programa la necesita.
+
+Con argumentos funciona sin ventana, por ejemplo desde cron:
+
+    ./inventario-electromisiones --carpeta ~/Inventario --reiniciar
+
+https://github.com/wolkowyski/inventario-electromisiones

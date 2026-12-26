@@ -84,10 +84,8 @@ class Run:
         self.previous = catalog.Previous.load(folder, url).products
         self.progress = catalog.Progress.load(folder, url) if resume else catalog.Progress(folder)
         self.products = self.progress.products
-        self._new, self._told = (
-            [p for p in self.products.values() if p["nombre"]],
-            0.0,
-        )  # what was not told yet, and when it last did
+        self._new = [p for p in self.products.values() if p["nombre"]]  # what was not told yet
+        self._told = 0.0  # when it last told something
 
     def start(self):
         """Whatever happens, it ends with a "done", "cancelled" or "error" event."""

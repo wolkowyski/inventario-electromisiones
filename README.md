@@ -1,79 +1,159 @@
 <div align="center">
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/logo-dark.svg"><img src="docs/img/logo-light.svg" alt="Inventario Electro Misiones" width="380"></picture>
+
+# Inventario Electro Misiones
+
+**The whole catalogue of an online store, on paper and in a spreadsheet.**
+
+It reads every article of a PrestaShop store and leaves a PDF from A to Z and a file for Excel.<br>Each time, it also says what came in, what went out and what changed since the last one.
+
+<a href="https://github.com/wolkowyski/inventario-electromisiones/releases/latest/download/InventarioElectroMisiones.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-windows-dark.svg"><img src="docs/img/en/download-windows-light.svg" alt="Download for Windows" height="46"></picture></a>
+<a href="https://github.com/wolkowyski/inventario-electromisiones/releases/latest/download/inventario-electromisiones-linux-x64.tar.gz"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-linux-dark.svg"><img src="docs/img/en/download-linux-light.svg" alt="Download for Linux" height="46"></picture></a>
+
+<a href="https://github.com/wolkowyski/inventario-electromisiones/releases/latest"><img src="https://img.shields.io/github/v/release/wolkowyski/inventario-electromisiones?style=flat-square&color=2f81f7&label=version" alt="version"></a>
+<a href="https://github.com/wolkowyski/inventario-electromisiones/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/wolkowyski/inventario-electromisiones/tests.yml?branch=main&style=flat-square&label=tests" alt="tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6e7681?style=flat-square" alt="license: MIT"></a>
+
+<img src="https://img.shields.io/badge/Python%203.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
+<img src="https://img.shields.io/badge/Tkinter-4B6A88?style=flat-square" alt="Tkinter">
+<img src="https://img.shields.io/badge/Requests-5A6B73?style=flat-square" alt="Requests">
+<img src="https://img.shields.io/badge/Beautiful%20Soup-5A6B73?style=flat-square" alt="Beautiful Soup">
+<img src="https://img.shields.io/badge/fpdf2-5A6B73?style=flat-square" alt="fpdf2">
+<img src="https://img.shields.io/badge/Pillow-5A6B73?style=flat-square" alt="Pillow">
+<img src="https://img.shields.io/badge/PrestaShop-DF0067?style=flat-square&logo=prestashop&logoColor=white" alt="PrestaShop">
+<img src="https://img.shields.io/badge/PyInstaller-4B6A88?style=flat-square" alt="PyInstaller">
+<img src="https://img.shields.io/badge/Windows-0078D4?style=flat-square" alt="Windows">
+<img src="https://img.shields.io/badge/Linux-444444?style=flat-square&logo=linux&logoColor=white" alt="Linux">
+<img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
+
+**English** · [Español](README.es.md)
+
+[The problem](#-the-problem) &nbsp;·&nbsp;
+[What it does](#-what-it-does) &nbsp;·&nbsp;
+[Installation](#-installation) &nbsp;·&nbsp;
+[Features](#-features) &nbsp;·&nbsp;
+[Command line](#-command-line) &nbsp;·&nbsp;
+[How it works](#-how-it-works) &nbsp;·&nbsp;
+[Limits](#-limits) &nbsp;·&nbsp;
+[Questions](#-questions)
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/banner-dark.svg">
-  <img src="docs/img/en/banner-light.svg" alt="Inventario Electro Misiones. An electrical diagram closes its four switches one by one: categories, listings, product pages and files. Meanwhile, a sheet fills up with articles." width="100%">
-</picture>
-
-**A Windows program that reads the whole catalogue of a PrestaShop store and turns it into a PDF to print, a spreadsheet and a list of what changed since last time.**
-
-<a href="https://github.com/wolkowyski/inventario-electromisiones/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-dark.svg"><img src="docs/img/en/download-light.svg" alt="Download for Windows" height="44"></picture></a>
-<a href="#try-it-on-an-invented-store"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/try-dark.svg"><img src="docs/img/en/try-light.svg" alt="Try it on an invented store" height="44"></picture></a>
-
-<a href="https://github.com/wolkowyski/inventario-electromisiones/releases/latest"><img src="https://img.shields.io/github/v/release/wolkowyski/inventario-electromisiones?style=flat-square&labelColor=17201F&color=FFCD00&label=version" alt="Latest version"></a>
-<a href="https://github.com/wolkowyski/inventario-electromisiones/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/wolkowyski/inventario-electromisiones/tests.yml?branch=main&style=flat-square&labelColor=17201F&label=tests" alt="Tests"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-53605D?style=flat-square&labelColor=17201F" alt="MIT license"></a>
-<img src="https://img.shields.io/badge/Python-3.11%2B-53605D?style=flat-square&labelColor=17201F&logo=python&logoColor=FFCD00" alt="Python 3.11 or later">
-<img src="https://img.shields.io/badge/Tkinter-window-53605D?style=flat-square&labelColor=17201F&logo=python&logoColor=FFCD00" alt="Window made with Tkinter">
-<img src="https://img.shields.io/badge/PrestaShop-store-53605D?style=flat-square&labelColor=17201F&logo=prestashop&logoColor=FFCD00" alt="Reads PrestaShop stores">
-
-**English** | [Español](README.es.md)
-
-[What it does](#what-you-can-do-with-it) &nbsp;|&nbsp; [When the store fails](#if-the-store-fails-nothing-is-lost) &nbsp;|&nbsp; [How it works](#how-it-works) &nbsp;|&nbsp; [Install](#install-and-use) &nbsp;|&nbsp; [Development](#development)
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/img/run-dark-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/run-light-still.webp">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/run-phone-dark.webp">
+  <source media="(max-width: 600px)" srcset="docs/img/run-phone-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/run-dark.webp">
-  <img src="docs/img/run-light.webp" alt="The window during a whole run: each switch of the diagram closes when its stage starts, the articles appear in the table and at the end the lamp turns on with 4,200 articles" width="100%">
+  <img src="docs/img/run-light.webp" alt="A whole run: each switch closes when its stage starts, the articles fill the table and at the end the lamp turns on" width="100%">
 </picture>
 
-<sub>The real program. The store is invented and runs on the same computer: its 4,200 products do not exist. The interface is in Spanish because its users are in Argentina.</sub>
+<sub>A store with 4,200 articles, from start to finish. The interface is in Spanish.</sub>
 
 </div>
 
-| <img src="docs/img/icons/store.svg" width="40" alt=""><br>It reads everything | <img src="docs/img/icons/pdf.svg" width="40" alt=""><br>It leaves files ready to use | <img src="docs/img/icons/changes.svg" width="40" alt=""><br>It remembers |
-|---|---|---|
-| Every category, every page of every listing, and the articles that no menu shows but the sitemap knows. | A PDF from A to Z, a spreadsheet that Excel opens with its accents, and both can be searched. | It compares with the previous run and says which articles came in, went out or changed. |
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/problem-dark.svg"><img src="docs/img/icons/problem-light.svg" alt="" width="26" align="absmiddle"></picture> The problem
 
-I made it for a real client: [Electro Misiones](https://www.electromisiones.com.ar), an electrical supplies shop in Argentina. Its online store has 308 categories in the menu, and one of them alone lists 4,047 articles (December 2026). The PDF puts that catalogue on paper, with the reference next to the name, and the comparison says what is different from last time.
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/folder-dark.svg"><img src="docs/img/icons/folder-light.svg" alt="" width="36" align="absmiddle"></picture><br>The catalogue is only on the web | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/branch-dark.svg"><img src="docs/img/icons/branch-light.svg" alt="" width="36" align="absmiddle"></picture><br>Nobody notices what changes | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/speed-dark.svg"><img src="docs/img/icons/speed-light.svg" alt="" width="36" align="absmiddle"></picture><br>It is too big to copy by hand |
+|:---:|:---:|:---:|
+| Whoever attends the counter or takes an order by phone wants a list to go through, not thousands of pages to click. | Articles come in, go out and change their reference, and the store does not say which ones. | The store of this client has 308 categories in its menu, and a single one lists 4,047 articles. |
 
-It works for any store made with PrestaShop. It is not a price tracker: it takes the reference, the name and the address of each article, never prices or stock. For that there is [competitor-watch-api](https://github.com/wolkowyski/competitor-watch-api).
+I made it for a real client: [Electro Misiones](https://www.electromisiones.com.ar), an electrical supplies shop in Argentina. It works with any store made with PrestaShop.
 
-## What you can do with it
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> What it does
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/img/changes-dark-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/changes-light-still.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/changes-dark.webp">
-  <img src="docs/img/changes-light.webp" alt="Typing lampara 12 calida leaves only the matching articles of 4,209. Then the Changes tab shows each article added, removed or modified, with what it said before" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/en/flow-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/en/flow-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/flow-dark.svg">
+  <img src="docs/img/en/flow-light.svg" alt="The four stages: what each one reads from the store and what it gets, and the four files that stay in the folder" width="100%">
 </picture>
 
-| To | How |
+You choose a folder and press one button. It goes through the menu of the store, every page of every category and the sitemap, so it also finds the articles that no menu shows. The diagram in the window is the one of an electrical panel: each stage is a switch, and the lamp turns on when the inventory is ready.
+
+| It leaves in the folder | What it has |
 |---|---|
-| <img src="docs/img/icons/search.svg" width="28" align="top" alt="">&nbsp; **Find an article** | Search by any piece of the name or the reference. Accents, capitals and order do not matter: `lampara 12 calida` finds *Lámpara LED 12 W luz cálida E27*. |
-| <img src="docs/img/icons/changes.svg" width="28" align="top" alt="">&nbsp; **See what changed** | One tab lists what came in, what went out and what changed, with what it said before. It is also saved as a spreadsheet. |
-| <img src="docs/img/icons/saved.svg" width="28" align="top" alt="">&nbsp; **Start where you left off** | It opens with the last inventory of the folder, so you can search without reading the store again. |
-| <img src="docs/img/icons/sheet.svg" width="28" align="top" alt="">&nbsp; **Take it to another program** | Select rows and paste them in Excel in their columns. A double click opens the article in the store. |
-| <img src="docs/img/icons/clock.svg" width="28" align="top" alt="">&nbsp; **Let it run by itself** | The same `.exe` accepts arguments, so the Windows Task Scheduler can make the inventory every Monday. |
-| <img src="docs/img/icons/moon.svg" width="28" align="top" alt="">&nbsp; **Work your way** | Light or dark, like Windows. Everything can be done with the keyboard, and the window fits in a laptop with the screen enlarged. |
+| **PDF** | Reference and name of each article, from A to Z<br>`inventario_electromisiones.pdf` |
+| **Spreadsheet** | Reference, name and address, for Excel<br>`inventario_electromisiones.csv` |
+| **Changes** | From the second time on: each addition, removal and change<br>`cambios_inventario.csv` |
+| **Saved inventory** | What the next run compares against<br>`inventario_anterior.json` |
 
-### The PDF
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/install-dark.svg"><img src="docs/img/icons/install-light.svg" alt="" width="26" align="absmiddle"></picture> Installation
 
-<img src="docs/img/pdf.webp" alt="Two pages of the PDF: a table with the reference and the name of each article, and in the corner the first and last article of the page" width="100%">
+<details open>
+<summary><b>Windows 10 and 11</b></summary>
 
-Each page says in its corner which article it starts and ends with, like a dictionary. On screen, the side panel has an index by letter and each name opens the article in the store.
+Download [InventarioElectroMisiones.exe](https://github.com/wolkowyski/inventario-electromisiones/releases/latest/download/InventarioElectroMisiones.exe) and open it. It is a single file, without an installer, and you do not need Python.
 
-## If the store fails, nothing is lost
+It is not signed, so the first time Windows may show a warning: choose *More info → Run anyway*. The SHA-256 sum of each file is in [Releases](https://github.com/wolkowyski/inventario-electromisiones/releases/latest).
 
-Reading hundreds of pages of somebody else's store means that some of them will fail. In the diagram, a stage that is cut opens its switch, as a circuit breaker does.
+</details>
+
+<details>
+<summary><b>Linux</b></summary>
+
+You do not need Python.
+
+```bash
+curl -LO https://github.com/wolkowyski/inventario-electromisiones/releases/latest/download/inventario-electromisiones-linux-x64.tar.gz
+tar xzf inventario-electromisiones-linux-x64.tar.gz
+./inventario-electromisiones-linux-x64/inventario-electromisiones
+```
+
+It is for 64-bit PCs with a desktop and glibc 2.35 or newer. Every change opens it on Ubuntu 22.04 and Debian 12.
+
+</details>
+
+<details>
+<summary><b>From the source code</b></summary>
+
+```bash
+git clone https://github.com/wolkowyski/inventario-electromisiones.git
+cd inventario-electromisiones
+python -m pip install -r requirements.txt
+python inventario_gui.py
+```
+
+It needs Python 3.11 or newer with Tkinter. On Debian and Ubuntu that is the package `python3-tk`.
+
+</details>
+
+The first time, choose where to leave the files and press **Generar inventario**. The store and how many requests to make at a time are in **Configuración**.
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/features-dark.svg"><img src="docs/img/icons/features-light.svg" alt="" width="26" align="absmiddle"></picture> Features
+
+### Where is that lamp, and what changed?
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/img/cut-dark-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/cut-light-still.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/cut-dark.webp">
-  <img src="docs/img/cut-light.webp" alt="The store starts to reject every request: the second switch opens in red and the program offers to resume. When it is resumed, it goes on from the pages that were missing and finishes" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/changes-phone-dark.webp">
+  <source media="(max-width: 600px)" srcset="docs/img/changes-phone-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/changes-dark.webp">
+  <img src="docs/img/changes-light.webp" alt="Typing lampara 12 calida leaves only the articles that match. Then the Changes tab shows each addition, removal and change" width="100%">
 </picture>
+
+Search by any piece of the name or the reference. Accents, capitals and order do not matter: `lampara 12 calida` finds *Lámpara LED 12 W luz cálida E27*. A double click opens the article in the store, and the rows you copy land in Excel in their columns.
+
+**Cambios** lists what came in, what went out and what changed since the previous inventory, with what it said before. It is also saved as a spreadsheet, to send it to whoever updates the prices or the shelves.
+
+### Can I print it?
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/img/pdf-phone.webp">
+  <img src="docs/img/pdf.webp" alt="Two pages of the PDF, with the reference and the name of each article" width="100%">
+</picture>
+
+The PDF is made for paper. Each page says in its corner which article it starts and ends with, like a dictionary, so you find a page without reading it. On screen, the side panel has an index by letter and each name opens the article in the store.
+
+### What if the store fails halfway?
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/cut-phone-dark.webp">
+  <source media="(max-width: 600px)" srcset="docs/img/cut-phone-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/cut-dark.webp">
+  <img src="docs/img/cut-light.webp" alt="The store starts to reject every request: the second switch opens in red. When it is resumed, it goes on from the pages that were missing" width="100%">
+</picture>
+
+Reading hundreds of pages of somebody else's store means that some will fail. The stage that is cut opens its switch, as a circuit breaker does, and what was read is saved. Next time it asks only for what was missing.
+
+<details>
+<summary><b>What it does in each case</b></summary>
 
 | What happens | What the program does |
 |---|---|
@@ -81,18 +161,64 @@ Reading hundreds of pages of somebody else's store means that some of them will 
 | A page fails (`5xx`, a cut connection) | It tries up to four times, each time waiting longer. |
 | The store goes down or blocks it (`403`) | After ten failures in a row it stops, saves what it read and does not touch the previous files. |
 | Only a few pages fail | It finishes and says so. The missing articles are **not** reported as removed, because nobody knows. |
-| You cancel or close the window | It stops at once and saves. The next run asks only for the pages that were missing. |
+| You cancel or close the window | It stops at once and saves. |
 | The PDF is open in another program | It says so before it starts, not after reading the whole store. |
 | An article has no reference | It appears as `S/REF`. The program does not make one up. |
 
-## How it works
+</details>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/flow-dark.svg">
-  <img src="docs/img/en/flow-light.svg" alt="The four stages. Categories reads the menu of the home page. Listings reads every page, as JSON or HTML, and gets names, references and addresses. Product pages reads the sitemap and the pages it needs to complete the rest. Files sorts everything and leaves a PDF, a spreadsheet, what changed and the saved inventory, against which the next run compares." width="100%">
-</picture>
+### And also
 
-The window never waits for the network. The run lives in another thread and says how it is going through a queue. The console prints that same queue.
+<table><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/folder-dark.svg"><img src="docs/img/icons/folder-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>It&nbsp;remembers</b></td><td>It opens with the last inventory of the folder, so you can search without reading the store again.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/activity-dark.svg"><img src="docs/img/icons/activity-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>By&nbsp;itself</b></td><td>The same program works without a window, for an inventory every Monday.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/themes-dark.svg"><img src="docs/img/icons/themes-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>Light&nbsp;or&nbsp;dark</b></td><td>Like your system, or the one you choose. Everything can be done with the keyboard.</td></tr></table>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/terminal-dark.svg"><img src="docs/img/icons/terminal-light.svg" alt="" width="26" align="absmiddle"></picture> Command line
+
+With arguments it works without a window. From the code, the command is `python inventario_electromisiones.py`; from the download, the program itself.
+
+```bash
+python inventario_electromisiones.py --probar             # one page and three articles, writes nothing
+python inventario_electromisiones.py --carpeta salida     # a whole run
+```
+
+| Option | What for |
+|---|---|
+| `--carpeta` | Where to leave the files. By default, the current folder |
+| `--url` | Another PrestaShop store |
+| `--workers` | How many requests at a time, 8 by default. Lower it if the store answers `429` or `403` |
+| `--reiniciar` | Do not resume the run that was left unfinished |
+| `--probar` | Check that the store can be read, without writing anything |
+
+It ends with code 0 if it finished, 1 if it could not and 130 if it was cancelled.
+
+<details>
+<summary><b>An inventory every Monday, by itself</b></summary>
+
+On Windows, in PowerShell, with your own paths:
+
+```powershell
+$run = New-ScheduledTaskAction -Execute "C:\Programas\InventarioElectroMisiones.exe" -Argument '--carpeta "D:\Inventario" --reiniciar'
+$when = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday -At 8am
+Register-ScheduledTask -TaskName "Inventario semanal" -Action $run -Trigger $when
+```
+
+On Linux, a line in `crontab -e`:
+
+```text
+0 8 * * 1  ~/inventario-electromisiones-linux-x64/inventario-electromisiones --carpeta ~/Inventario --reiniciar
+```
+
+Next time you open the program with that folder, the result is there.
+
+</details>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/how-dark.svg"><img src="docs/img/icons/how-light.svg" alt="" width="26" align="absmiddle"></picture> How it works
+
+The first page of each category says how many there are, and from then on the program asks for eight pages at a time, from any category. A single category can have 113 pages: sharing out pages, and not categories, keeps the eight busy until the end. With 4,200 articles and a store that takes 0.3 seconds to answer, it takes 34 seconds.
+
+The window never waits for the network. The run lives in another thread and says how it is going through a queue, which the console prints and the window draws.
+
+<details>
+<summary><b>The conversation with the store, step by step</b></summary>
 
 ```mermaid
 sequenceDiagram
@@ -117,6 +243,8 @@ sequenceDiagram
     R-)W: done, with the result
 ```
 
+</details>
+
 <details>
 <summary><b>Where the reference of an article comes from</b></summary>
 
@@ -125,110 +253,48 @@ Usually it is in the listing. If it is not, the program opens the page of that a
 1. The `data-product` attribute, where the PrestaShop theme leaves the whole article as JSON.
 2. The marking of the page: `.product-reference` or `itemprop="sku"`.
 3. The structured data for search engines (`ld+json`).
-4. A text that says "Referencia:" or "REF.", as a word on its own. This matters in this trade: a search for just `REF` read "**REF**LECTOR LED" as the reference "LECTOR".
+4. A text that says "Referencia:" or "REF.", as a word on its own. In this trade it matters: `REF` is also the start of **REF**LECTOR LED.
+
+</details>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/limits-dark.svg"><img src="docs/img/icons/limits-light.svg" alt="" width="26" align="absmiddle"></picture> Limits
+
+- It was tested against the store of Electro Misiones and against an invented one. A store with a very modified theme may need changes in `parsing.py`, and one that lives in a subfolder (`site.com/store`) does not work.
+- Excel separates the columns by itself if the system is set to a region that uses `;`, like Argentina. In others: *Data → From Text/CSV*.
+- The PDF is titled "Inventario Electro Misiones" with any store.
+- On Linux it was tried on a virtual screen, not on a PC with a desktop.
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/questions-dark.svg"><img src="docs/img/icons/questions-light.svg" alt="" width="26" align="absmiddle"></picture> Questions
+
+<details>
+<summary><b>Does it follow prices?</b></summary>
+
+No. It takes the reference, the name and the address of each article, never prices or stock. For that there is [competitor-watch-api](https://github.com/wolkowyski/competitor-watch-api).
 
 </details>
 
 <details>
-<summary><b>Why it asks for pages and not for categories</b></summary>
+<summary><b>Does it load the store?</b></summary>
 
-Version 1.1 gave one category to each thread. In a store where one category has 113 pages and the rest have three, a single thread ended up reading 113 pages in a row while the other seven had nothing to do. Now the first page of each category says how many there are, and the unit of work is the page. It makes the same number of requests at a time, eight by default, but nobody is left idle.
+It makes eight requests at a time, like a few people browsing, and slows down when the store asks for it. You can lower the number in **Configuración**.
 
 </details>
-
-## From 1.1 to 2.0: 37% less time and no false removals
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/measured-dark.svg">
-  <img src="docs/img/en/measured-light.svg" alt="Version 1.1 against version 2.0. Reading the whole store: 53.8 against 33.9 seconds. Processor time: 10.6 against 6.7 seconds. Memory at its peak: 162 against 109 MB. Opening the program: 2.1 against 0.7 seconds. Cancelling during a wait: 58 against 0.1 seconds." width="100%">
-</picture>
 
 <details>
-<summary><b>How it was measured</b></summary>
+<summary><b>Can I try it without a store?</b></summary>
 
-Both versions read the same invented store on the same computer, three times each. The chart shows the median.
-
-- The store has 4,200 articles in 300 categories. Its answers weigh hundreds of KB, like those of the real store, and each one takes 300 ms.
-- Both versions make eight requests at a time.
-- Opening the program is the time from starting the published `.exe` until its window appears.
-- The last row is a run cancelled while the store asks for a 20-second break. Version 1.1 finished all its waits before it stopped.
-
-</details>
-
-Version 1.1 also had these errors. Each one has a test now:
-
-| In 1.1 | In 2.0 |
-|---|---|
-| A store that blocked it halfway produced 808 false removals out of 1,192 articles, and the next run 808 false additions | It stops and keeps the previous inventory |
-| The sitemaps of the official PrestaShop module were read as empty, so the articles outside the menu were missing: 27 of 4,200 | They are read |
-| From the console, the second run never found anything removed or modified | It compares against the last finished run |
-| A spreadsheet open in Excel made the whole reading fail at the end | It is checked at the beginning |
-
-## Install and use
-
-It needs Windows 10 or 11 of 64 bits.
-
-1. Download `InventarioElectroMisiones.exe` from the [latest version](https://github.com/wolkowyski/inventario-electromisiones/releases/latest). It is a single file, without an installer.
-2. Open it. It is not signed, so Windows may show a warning the first time: *More info*, *Run anyway*. The version page has its SHA-256 to check that it is the original.
-3. Choose the folder and press **Generar inventario**.
-
-The store and how many requests to make at a time are in **Configuración**.
-
-| It leaves in the folder | What it has |
-|---|---|
-| <img src="docs/img/icons/pdf.svg" width="24" align="top" alt="">&nbsp; **PDF** | Reference and name, from A to Z<br>`inventario_electromisiones.pdf` |
-| <img src="docs/img/icons/sheet.svg" width="24" align="top" alt="">&nbsp; **Spreadsheet** | Reference, name and address, separated by `;`<br>`inventario_electromisiones.csv` |
-| <img src="docs/img/icons/changes.svg" width="24" align="top" alt="">&nbsp; **Changes** | From the second run on: each addition, removal and change, with what it said before<br>`cambios_inventario.csv` |
-| <img src="docs/img/icons/saved.svg" width="24" align="top" alt="">&nbsp; **Saved inventory** | What the next run compares against<br>`inventario_anterior.json` |
-
-### From the console
-
-With Python 3.11 or later. The commands are the same in PowerShell and in Bash:
+Yes. `tools/demo_store.py` is a PrestaShop store that runs on your computer, with 4,200 articles that do not exist. It has the quirks of a real one, and it can be asked to fail:
 
 ```bash
-python -m pip install -r requirements.txt
-python inventario_gui.py                                       # the window
-python inventario_electromisiones.py --probar                  # one page and three articles, writes nothing
-python inventario_electromisiones.py --carpeta salida          # a whole run
-```
-
-| Option | What for |
-|---|---|
-| `--carpeta` | Where to leave the files. By default, the current folder |
-| `--url` | Another PrestaShop store |
-| `--workers` | How many requests at a time, 8 by default. Lower it if the store answers `429` or `403` |
-| `--reiniciar` | Do not resume the run that was left unfinished |
-| `--probar` | Check that the store can be read, without writing anything |
-
-It ends with code 0 if it finished, 1 if it could not and 130 if it was cancelled.
-
-<details>
-<summary><b>An inventory every Monday, by itself</b></summary>
-
-With arguments, the `.exe` works without a window. In PowerShell, with your own paths:
-
-```powershell
-$run = New-ScheduledTaskAction -Execute "C:\Programas\InventarioElectroMisiones.exe" -Argument '--carpeta "D:\Inventario" --reiniciar'
-$when = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday -At 8am
-Register-ScheduledTask -TaskName "Inventario semanal" -Action $run -Trigger $when
-```
-
-Next time you open the program with that folder, the result is there.
-
-</details>
-
-### Try it on an invented store
-
-`tools/demo_store.py` is a PrestaShop store that runs on your computer, with 4,200 products that do not exist. Everything on this page was recorded with it. It has the same quirks as a real one, and it can be asked to fail:
-
-```bash
-python tools/demo_store.py                    # in one terminal
+python tools/demo_store.py                                                           # in one terminal
 python inventario_electromisiones.py --url http://127.0.0.1:8100 --carpeta demo      # in another
 ```
 
 `--week 2` is the same store some days later, to see the changes. `--limit 20` makes it answer `429` from the 21st request of each second.
 
-## Development
+</details>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/dev-dark.svg"><img src="docs/img/icons/dev-light.svg" alt="" width="26" align="absmiddle"></picture> Contributing
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -236,39 +302,33 @@ python -m pytest
 ruff check . && ruff format --check .
 ```
 
-The 60 tests start the invented store and talk to it over real HTTP: retries, limits, cuts, resuming, files of version 1.1 and the window itself. They run on Windows and Linux, with Python 3.11 and 3.14. GitHub Actions builds the `.exe` on every pull request, opens it and makes a whole inventory with it.
+The tests start the invented store and talk to it over real HTTP: retries, limits, cuts, resuming and the window itself. They run on Windows and Linux with every change, and so does the download: it is built, opened and asked for a whole inventory.
+
+<details>
+<summary><b>How the code is organized</b></summary>
 
 ```text
 inventario/
   parsing.py    what the store answers, turned into data. No network
   store.py      requests, retries and pauses
-  catalog.py    the products: saving, resuming and comparing
+  catalog.py    the articles: saving, resuming and comparing
   export.py     PDF and spreadsheets
   run.py        a whole run, stage by stage
+  system.py     what Windows and Linux do in their own way
   cli.py        the console
   ui/           the window: colors, icons, diagram, table and settings
 tests/          against the invented store
-tools/          the invented store
+tools/          the invented store, and what builds the download
 ```
 
-Each module only knows the ones above it. `inventario_gui.py` and `inventario_electromisiones.py` are the two commands.
-
-<details>
-<summary><b>Build the .exe</b></summary>
-
-```powershell
-python -m pip install -r requirements-build.txt
-python -m PyInstaller --noconsole --onefile --icon assets/icon.ico --name InventarioElectroMisiones inventario_gui.py
-```
+Each module only knows the ones above it.
 
 </details>
 
-## Limits
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/license-dark.svg"><img src="docs/img/icons/license-light.svg" alt="" width="26" align="absmiddle"></picture> License
 
-- It was tested against the store of Electro Misiones and against the invented one. A store with a very modified theme may need changes in `parsing.py`, and one that lives in a subfolder (`site.com/store`) does not work.
-- Excel separates the columns of the spreadsheet by itself if Windows is set to a region that uses `;`, like Argentina. In others: *Data*, *From Text/CSV*.
-- The PDF is titled "Inventario Electro Misiones" with any store.
+[MIT](LICENSE) © Braian Leonel Wolkowyski
 
-## Author and license
+The licenses of the libraries that go inside the download are in `THIRD-PARTY.txt`, next to it in [Releases](https://github.com/wolkowyski/inventario-electromisiones/releases/latest).
 
-Made by [Braian Leonel Wolkowyski](https://github.com/wolkowyski). [MIT](LICENSE) license.
+<sub>The pictures show the real program with an invented store: its articles do not exist. It is not sped up.</sub>

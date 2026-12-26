@@ -1,6 +1,5 @@
 """The window. It starts the run in another thread and draws what the run says in a queue."""
 
-import ctypes
 import json
 import os
 import queue
@@ -11,7 +10,7 @@ from tkinter import filedialog, ttk
 
 from PIL import ImageTk
 
-from inventario import catalog, export
+from inventario import catalog, export, system
 from inventario.run import Run, number, plural
 from inventario.store import DEFAULT_URL, normalize_url
 from inventario.ui import icons, theme
@@ -37,10 +36,7 @@ def default_folder():
 
 class App(tk.Tk):
     def __init__(self):
-        try:
-            ctypes.windll.shcore.SetProcessDpiAwareness(1)
-        except (AttributeError, OSError):
-            pass
+        system.sharp_letters()
         super().__init__()
         self.withdraw()
         self._read_config()
@@ -71,7 +67,7 @@ class App(tk.Tk):
         saved = catalog.load(CONFIG)
         self.theme = saved.get("tema")
         if self.theme not in theme.PALETTES:
-            self.theme = "oscuro" if theme.prefers_dark() else "claro"
+            self.theme = "oscuro" if system.prefers_dark() else "claro"
         self.url = normalize_url(str(saved.get("url") or "")) or DEFAULT_URL
         workers = saved.get("workers")
         self.workers = min(MAX_WORKERS, max(1, workers)) if isinstance(workers, int) else DEFAULT_WORKERS
@@ -344,8 +340,8 @@ class App(tk.Tk):
 
     def open_file(self, name):
         try:
-            os.startfile(os.path.join(self.folder, name))
-        except (AttributeError, OSError) as e:
+            system.open_file(os.path.join(self.folder, name))
+        except OSError as e:
             self._write_log(f"No pude abrirlo: {e}", "err")
 
     def _search_soon(self):

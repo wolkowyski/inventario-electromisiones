@@ -5,6 +5,7 @@ import threading
 import tkinter as tk
 from tkinter import ttk
 
+from inventario import system
 from inventario.store import DEFAULT_URL, Store, normalize_url
 from inventario.ui import theme
 from inventario.ui.theme import colors, px
@@ -66,7 +67,7 @@ class Settings(tk.Toplevel):
         x = master.winfo_rootx() + (master.winfo_width() - self.winfo_reqwidth()) // 2
         y = master.winfo_rooty() + (master.winfo_height() - self.winfo_reqheight()) // 3
         self.geometry(f"+{max(0, x)}+{max(0, y)}")
-        theme.title_bar(self)
+        system.paint_title_bar(self, colors.ground)
         self.deiconify()
         self.grab_set()
         self.field.focus_set()

@@ -1,4 +1,4 @@
-"""The window for real, with its thread and its queue. It needs a screen, so Linux on GitHub skips it."""
+"""The window for real, with its thread and its queue. It needs a screen: on Linux without one, `xvfb-run -a`."""
 
 import json
 import time
