@@ -42,7 +42,7 @@ It reads every article of a PrestaShop store and leaves a PDF from A to Z and a 
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/run-phone-dark.webp">
   <source media="(max-width: 600px)" srcset="docs/img/run-phone-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/run-dark.webp">
-  <img src="docs/img/run-light.webp" alt="A whole run: each switch closes when its stage starts, the articles fill the table and at the end the lamp turns on" width="100%">
+  <img src="docs/img/run-light.webp" alt="A whole run: the numbers climb, each switch closes when its stage starts, the PDF and the table fill up and at the end the lamp turns on" width="100%">
 </picture>
 
 <sub>A store with 4,200 articles, from start to finish. The interface is in Spanish.</sub>
@@ -67,6 +67,8 @@ I made it for a real client: [Electro Misiones](https://www.electromisiones.com.
 </picture>
 
 You choose a folder and press one button. It goes through the menu of the store, every page of every category and the sitemap, so it also finds the articles that no menu shows. The diagram in the window is the one of an electrical panel: each stage is a switch, and the lamp turns on when the inventory is ready.
+
+Above the diagram, four instruments say how many articles there are so far, how many pages per second it reads, how long it has been going and whether any page failed. Below it, a bar fills with the whole run.
 
 | It leaves in the folder | What it has |
 |---|---|
@@ -136,10 +138,12 @@ Search by any piece of the name or the reference. Accents, capitals and order do
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/img/pdf-phone.webp">
-  <img src="docs/img/pdf.webp" alt="Two pages of the PDF, with the reference and the name of each article" width="100%">
+  <img src="docs/img/pdf.webp" alt="Two pages of the PDF, a grid with the reference and the name of each article and how many there are in the title" width="100%">
 </picture>
 
 The PDF is made for paper. Each page says in its corner which article it starts and ends with, like a dictionary, so you find a page without reading it. On screen, the side panel has an index by letter and each name opens the article in the store.
+
+You do not have to open it to know how it is coming out. The **Vista previa del PDF** tab shows it while the store is read, row by row, then each page as it is written, and at the end the whole thing, to go through it or search in it.
 
 ### What if the store fails halfway?
 
@@ -169,7 +173,7 @@ Reading hundreds of pages of somebody else's store means that some will fail. Th
 
 ### And also
 
-<table><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/folder-dark.svg"><img src="docs/img/icons/folder-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>It&nbsp;remembers</b></td><td>It opens with the last inventory of the folder, so you can search without reading the store again.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/activity-dark.svg"><img src="docs/img/icons/activity-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>By&nbsp;itself</b></td><td>The same program works without a window, for an inventory every Monday.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/themes-dark.svg"><img src="docs/img/icons/themes-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>Light&nbsp;or&nbsp;dark</b></td><td>Like your system, or the one you choose. Everything can be done with the keyboard.</td></tr></table>
+<table><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/folder-dark.svg"><img src="docs/img/icons/folder-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>It&nbsp;remembers</b></td><td>It opens with the last inventory of the folder, so you can search without reading the store again.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/activity-dark.svg"><img src="docs/img/icons/activity-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>By&nbsp;itself</b></td><td>The same program works without a window, for an inventory every Monday.</td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/themes-dark.svg"><img src="docs/img/icons/themes-light.svg" alt="" width="22" align="absmiddle"></picture> &nbsp;<b>Light&nbsp;or&nbsp;dark</b></td><td>Like your system, or the one you choose, also in the middle of a run. Everything can be done with the keyboard.</td></tr></table>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/terminal-dark.svg"><img src="docs/img/icons/terminal-light.svg" alt="" width="26" align="absmiddle"></picture> Command line
 
@@ -316,7 +320,7 @@ inventario/
   run.py        a whole run, stage by stage
   system.py     what Windows and Linux do in their own way
   cli.py        the console
-  ui/           the window: colors, icons, diagram, table and settings
+  ui/           the window: colors, icons, diagram, instruments, table, preview and settings
 tests/          against the invented store
 tools/          the invented store, and what builds the download
 ```

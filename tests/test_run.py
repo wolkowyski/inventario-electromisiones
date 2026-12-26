@@ -28,7 +28,9 @@ def test_a_run_reads_everything_and_leaves_its_files(run, store, tmp_path):
         export.PDF_FILE,
     ]
     assert [i for (i,) in events.of("stage")] == [i for i, _ in events.of("stage_done")] == [0, 1, 2, 3]
-    assert sum(len(new) for *_, new in events.of("progress")) == 44
+    writing = events.index(("stage", 3))
+    assert sum(len(e[-1]) for e in events[:writing] if e[0] == "progress") == 44
+    assert [e[1:3] + e[-1:] for e in events[writing:] if e[0] == "progress"] == [(1, 1, r.products)]
 
 
 def test_the_second_run_says_what_changed(run, store, tmp_path):
