@@ -193,7 +193,7 @@ class App(tk.Tk):
         self._place_files()
 
     def _build_side(self, master):
-        side = ttk.Frame(master, width=px(248))
+        side = ttk.Frame(master, width=px(254))
         side.pack_propagate(False)
         self.heading = ttk.Label(side, style="Title.TLabel", wraplength=px(246))
         self.heading.pack(anchor="w", pady=(px(6), 0))
@@ -245,7 +245,7 @@ class App(tk.Tk):
         beside = self.small and there
         self.b_main.grid(row=0, column=0, columnspan=1 if beside else 2, sticky="nsew")
         if beside:
-            self.b_other.grid(row=0, column=1, sticky="nsew", padx=(px(6), 0), pady=0)
+            self.b_other.grid(row=0, column=1, sticky="nsew", padx=(px(4), 0), pady=0)
         elif there:
             self.b_other.grid(row=1, column=0, columnspan=2, sticky="ew", padx=0, pady=(px(8), 0))
         else:
@@ -385,7 +385,7 @@ class App(tk.Tk):
             self.meters.speed.text(NOTHING, "Páginas por segundo")
         ended = f"{'Terminó' if finished else 'Se cortó'} a las {time.strftime('%H:%M')}" if seconds else "Sin empezar"
         self.meters.time.text(duration(seconds), ended, "Good" if finished else "")
-        text = "Páginas sin respuesta" if errors or not finished else "Respondieron todas las páginas"
+        text = "Páginas sin respuesta" if errors or not finished else "Respondieron todas"
         self.meters.errors.text(number(errors), text, "Bad" if errors else "")
 
     def _say_inventory(self, products, changes, text, state="Muted"):

@@ -141,6 +141,7 @@ def test_nothing_is_cut(window, store, size):
     window._read_meters([{"codigo": "", "nombre": "x"}] * 12345, 0, 9999, finished=True)
     window.meters.time.text("166:39", "A esta etapa le falta 12:34")
     wait(window, lambda: marks(window)[0] == "12.345")
+    window.update()
 
     def visible(widget):
         for child in widget.winfo_children():
