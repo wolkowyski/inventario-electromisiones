@@ -54,10 +54,11 @@ def setup(root):
     global _scale
     _scale = root.winfo_fpixels("1i") / 96
     _images.clear()
-    family = "Bahnschrift"
-    if family not in tkfont.families(root):
+    family, families = "Bahnschrift", tkfont.families(root)
+    if family not in families:
         family = tkfont.nametofont("TkDefaultFont", root).actual("family")
-    bold = {"family": "Bahnschrift SemiBold"} if family == "Bahnschrift" else {"family": family, "weight": "bold"}
+    semibold = "Bahnschrift SemiBold"
+    bold = {"family": semibold} if semibold in families else {"family": family, "weight": "bold"}
     for name, spec in {
         "body": {"family": family, "size": 10},
         "small": {"family": family, "size": 9},
