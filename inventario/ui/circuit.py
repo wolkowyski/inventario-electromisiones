@@ -9,8 +9,8 @@ import tkinter as tk
 
 from PIL import Image, ImageDraw, ImageTk
 
+from inventario import system
 from inventario.run import STAGES
-from inventario.ui import theme
 from inventario.ui.icons import SMOOTH, stroke
 from inventario.ui.theme import colors, fonts, px
 
@@ -29,7 +29,7 @@ FRAME_MS = 33
 class Circuit(tk.Canvas):
     def __init__(self, master):
         super().__init__(master, height=px(90), highlightthickness=0)
-        self.animated = theme.animations_allowed()
+        self.animated = system.animations_allowed()
         self._images = {}
         self._loop = None
         self._phase = 0.0  # where the bright stretch goes, from 0 to 1

@@ -2,14 +2,14 @@
 
 The palette is the door of an electrical panel: light grey sheet metal (RAL 7035), black lettering and the yellow of
 the warning sign, which here marks one thing: where the current is. The type is Bahnschrift, the DIN lettering of
-those same signs, which comes with Windows.
+those same signs, which comes with Windows. On Linux, the one of the desktop.
 """
 
-import ctypes
 import tkinter.font as tkfont
 from tkinter import ttk
 from types import SimpleNamespace
 
+from inventario import system
 from inventario.ui import icons
 
 PALETTES = {
@@ -37,28 +37,6 @@ def px(n):
     return round(n * _scale)
 
 
-def prefers_dark():
-    """What the person chose in Windows for the programs."""
-    try:
-        import winreg
-
-        path = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, path) as key:
-            return winreg.QueryValueEx(key, "AppsUseLightTheme")[0] == 0
-    except (ImportError, OSError):
-        return False
-
-
-def animations_allowed():
-    """Windows has a switch to turn off the animations of the programs."""
-    enabled = ctypes.c_int(1)
-    try:
-        ctypes.windll.user32.SystemParametersInfoW(0x1042, 0, ctypes.byref(enabled), 0)  # SPI_GETCLIENTAREAANIMATION
-    except AttributeError:
-        pass
-    return bool(enabled.value)
-
-
 def image(name, size=18, color=None):
     """An icon in a color of the current palette."""
     key = (name, px(size), color or colors.ink)
@@ -76,7 +54,9 @@ def setup(root):
     global _scale
     _scale = root.winfo_fpixels("1i") / 96
     _images.clear()
-    family = "Bahnschrift" if "Bahnschrift" in tkfont.families(root) else "Segoe UI"
+    family = "Bahnschrift"
+    if family not in tkfont.families(root):
+        family = tkfont.nametofont("TkDefaultFont", root).actual("family")
     bold = {"family": "Bahnschrift SemiBold"} if family == "Bahnschrift" else {"family": family, "weight": "bold"}
     for name, spec in {
         "body": {"family": family, "size": 10},
@@ -97,11 +77,11 @@ def use(root, name):
         _build(style, name)
     root.configure(bg=colors.ground)
     style.theme_use(name)
-    title_bar(root)
+    system.paint_title_bar(root, colors.ground)
 
 
 def _build(style, name):
-    c = colors
+    """Every control, drawn from the palette in use."""
 
     def element(element_name, states, width=18, height=18, radius=5, **options):
         """A background with one image per state. The first one is the normal state."""
@@ -114,7 +94,26 @@ def _build(style, name):
             element_name, "image", *made, **{"border": px(7), "padding": 0, "sticky": "nsew"} | options
         )
 
-    ring = {"border": c.ink, "thickness": px(2)}
+    _texts(style, colors)
+    for build in (_buttons, _fields, _tabs, _tables):
+        build(style, element, colors, {"border": colors.ink, "thickness": px(2)})
+
+
+def _texts(style, c):
+    style.configure(".", background=c.ground, foreground=c.ink, font=fonts.body, borderwidth=0, focusthickness=0)
+    style.map(".", foreground=[("disabled", c.muted)])
+    style.configure("Muted.TLabel", foreground=c.muted)
+    style.configure("Small.TLabel", foreground=c.muted, font=fonts.small)
+    style.configure("Strong.TLabel", font=fonts.strong)
+    style.configure("Title.TLabel", font=fonts.title)
+    style.configure("Surface.TLabel", background=c.surface, foreground=c.muted)
+    style.configure("Surface.TFrame", background=c.surface)
+    for state in ("ok", "warn", "err"):
+        style.configure(f"{state}.TLabel", foreground=getattr(c, state))
+    style.configure("Line.TFrame", background=c.line)
+
+
+def _buttons(style, element, c, ring):
     element(
         "Primary.bg",
         [
@@ -145,22 +144,6 @@ def _build(style, name):
             ("active", {"fill": c.raised}),
         ],
     )
-    element(
-        "Field.bg",
-        [("", {"fill": c.surface, "border": c.line}), ("focus", {"fill": c.surface, **ring})],
-    )
-    element(
-        "Tab.bg",
-        [
-            ("", {"fill": None}),
-            ("selected focus", {"fill": c.surface, "bottom": False, **ring}),
-            ("selected", {"fill": c.surface, "bottom": False}),
-            ("active", {"fill": c.raised, "bottom": False}),
-        ],
-    )
-
-    style.configure(".", background=c.ground, foreground=c.ink, font=fonts.body, borderwidth=0, focusthickness=0)
-    style.map(".", foreground=[("disabled", c.muted)])
 
     label = [("Button.padding", {"sticky": "nsew", "children": [("Button.label", {"sticky": "nsew"})]})]
     for kind in ("Primary", "Secondary", "Quiet"):
@@ -170,21 +153,28 @@ def _build(style, name):
     style.map("Primary.TButton", foreground=[("disabled", c.muted)])
     style.configure("Quiet.TButton", padding=(px(8), px(6)), anchor="w", font=fonts.body)
 
-    style.configure("Muted.TLabel", foreground=c.muted)
-    style.configure("Small.TLabel", foreground=c.muted, font=fonts.small)
-    style.configure("Strong.TLabel", font=fonts.strong)
-    style.configure("Title.TLabel", font=fonts.title)
-    style.configure("Surface.TLabel", background=c.surface, foreground=c.muted)
-    style.configure("Surface.TFrame", background=c.surface)
-    for state in ("ok", "warn", "err"):
-        style.configure(f"{state}.TLabel", foreground=getattr(c, state))
-    style.configure("Line.TFrame", background=c.line)
 
+def _fields(style, element, c, ring):
+    element(
+        "Field.bg",
+        [("", {"fill": c.surface, "border": c.line}), ("focus", {"fill": c.surface, **ring})],
+    )
     field = [("Entry.padding", {"sticky": "nsew", "children": [("Entry.textarea", {"sticky": "nsew"})]})]
     style.layout("TEntry", [("Field.bg", {"sticky": "nsew", "children": field})])
     style.configure("TEntry", padding=(px(9), px(7)), insertcolor=c.ink, selectbackground=c.accent)
     style.map("TEntry", selectforeground=[("", c.on_accent)])
 
+
+def _tabs(style, element, c, ring):
+    element(
+        "Tab.bg",
+        [
+            ("", {"fill": None}),
+            ("selected focus", {"fill": c.surface, "bottom": False, **ring}),
+            ("selected", {"fill": c.surface, "bottom": False}),
+            ("active", {"fill": c.raised, "bottom": False}),
+        ],
+    )
     style.layout("TNotebook", [("Notebook.client", {"sticky": "nsew"})])
     style.configure(
         "TNotebook", background=c.ground, bordercolor=c.surface, lightcolor=c.surface, darkcolor=c.surface, padding=0
@@ -194,6 +184,8 @@ def _build(style, name):
     style.configure("TNotebook.Tab", padding=(px(16), px(9)), font=fonts.strong, foreground=c.muted)
     style.map("TNotebook.Tab", foreground=[("selected", c.ink), ("active", c.ink)])
 
+
+def _tables(style, element, c, ring):
     style.layout("Treeview", [("Treeview.treearea", {"sticky": "nsew"})])
     style.configure("Treeview", background=c.surface, fieldbackground=c.surface, rowheight=px(29), indent=0)
     style.map("Treeview", background=[("selected", c.selected)], foreground=[("selected", c.ink)])
@@ -221,16 +213,3 @@ def _build(style, name):
     thumb = [("Thumb", {"expand": "1", "sticky": "nswe"})]
     style.layout("Vertical.TScrollbar", [("Vertical.Scrollbar.trough", {"sticky": "ns", "children": thumb})])
     style.configure("Vertical.TScrollbar", troughcolor=c.surface, bordercolor=c.surface)
-
-
-def title_bar(window):
-    """Makes the title bar match. It needs Windows 11; before that, Windows ignores it."""
-    try:
-        window.update_idletasks()
-        handle = ctypes.windll.user32.GetParent(window.winfo_id())
-        r, g, b = (int(colors.ground[i : i + 2], 16) for i in (1, 3, 5))
-        for attribute, value in ((20, int(r < 128)), (35, r | g << 8 | b << 16)):  # dark mode and color of the bar
-            data = ctypes.c_int(value)
-            ctypes.windll.dwmapi.DwmSetWindowAttribute(handle, attribute, ctypes.byref(data), 4)
-    except AttributeError:
-        pass

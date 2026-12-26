@@ -1,6 +1,6 @@
 [project]
 name = "inventario-electromisiones"
-version = "2.0.1"
+version = "2.1.0"
 description = "Turns the catalogue of a PrestaShop store into a PDF, a spreadsheet and a list of what changed."
 requires-python = ">=3.11"
 license = "MIT"
@@ -11,7 +11,11 @@ line-length = 120
 target-version = "py311"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP"]
+select = ["E", "F", "I", "B", "UP", "C901", "PLR0915"]
+
+# A function that does many things is split. If one reads better whole, it says why next to its «noqa».
+mccabe.max-complexity = 15
+pylint.max-statements = 50
 
 [tool.ruff.lint.per-file-ignores]
 "tools/demo_store.py" = ["E501"]  # the table of the invented catalogue

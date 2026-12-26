@@ -1,0 +1,87 @@
+# The program of the download buttons: it is built and used on each system with every change, and a tag publishes it.
+name: Download
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: windows, os: windows-latest }
+          # Ubuntu 22.04: with an older glibc the program works on more distributions.
+          - { system: linux, os: ubuntu-22.04 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-build.txt
+      - run: python tools/standalone/build.py
+      - name: Its window and a whole inventory (Windows)
+        if: runner.os == 'Windows'
+        run: python tools/standalone/check.py dist/InventarioElectroMisiones.exe
+      - name: Its window and a whole inventory (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb x11-utils
+          tar xzf dist/inventario-electromisiones-linux-x64.tar.gz -C "$RUNNER_TEMP"
+          program="$RUNNER_TEMP/inventario-electromisiones-linux-x64/inventario-electromisiones"
+          xvfb-run -a python tools/standalone/check.py "$program"
+      - name: It opens on a Debian that has no Python
+        if: runner.os == 'Linux'
+        run: |
+          docker run --rm -v "$RUNNER_TEMP/inventario-electromisiones-linux-x64:/program:ro" debian:12-slim sh -c '
+            apt-get update -qq && apt-get install -y -qq --no-install-recommends xvfb x11-utils > /dev/null
+            ! command -v python3
+            Xvfb :9 & sleep 1; export DISPLAY=:9
+            /program/inventario-electromisiones & sleep 5
+            xwininfo -name "Inventario Electro Misiones" | grep Width'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.system }}
+          path: |
+            dist/*.exe
+            dist/*.tar.gz
+            dist/THIRD-PARTY.txt
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag is the version of the program
+        run: grep -q "^version = \"${TAG#v}\"" pyproject.toml
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - run: cd files && sha256sum *.exe *.tar.gz | tee SHA256SUMS.txt
+      # The notes are written in a draft of the release before the tag is uploaded.
+      - run: |
+          gh release view "$TAG" || gh release create "$TAG" --draft --title "$TAG" --generate-notes
+          gh release upload "$TAG" files/* --clobber
+          gh release edit "$TAG" --draft=false --latest
